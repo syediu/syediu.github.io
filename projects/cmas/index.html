@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <title>Syed Izzat Ullah | Coaxial Modular Aerial System</title>
+  <meta name="description" content="CMAS: a coaxial modular aerial system of homogeneous flying modules that steer by shifting their center of mass, dock magnetically, and self-assemble into reconfigurable formations via a decentralized 3D path planner.">
+
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons" />
+  <link rel="stylesheet" href="/assets/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/academicons.min.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/project.css">
+  <link rel="canonical" href="/projects/cmas/">
+</head>
+<body>
+  <!-- Header -->
+  <nav id="navbar" class="navbar fixed-top navbar-expand-md grey lighten-5 z-depth-1 navbar-light">
+    <div class="container-fluid p-0">
+        <a class="navbar-brand title font-weight-lighter" href="/"><span class="font-weight-bold">Syed</span> Izzat Ullah</a>
+      <button class="navbar-toggler ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          <li class="nav-item "><a class="nav-link" href="/">About</a></li>
+          <li class="nav-item "><a class="nav-link" href="/cv/">Curriculum Vitae</a></li>
+          <li class="nav-item navbar-active font-weight-bold"><a class="nav-link" href="/projects/">Projects</a></li>
+          <li class="nav-item "><a class="nav-link" href="/publications/">Publications</a></li>
+          <li class="nav-item "><a class="nav-link" href="/teaching/">Teaching</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="proj-hero">
+    <iframe class="hero-yt" src="https://www.youtube.com/embed/A5hvbpj6RA0?autoplay=1&mute=1&loop=1&playlist=A5hvbpj6RA0&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&disablekb=1" allow="autoplay; encrypted-media" title="CMAS demonstration"></iframe>
+    <div class="hero-shade"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Aerial Robotics &middot; Modular &amp; Reconfigurable Systems</div>
+      <h1><strong>Coaxial Modular Aerial System</strong></h1>
+      <div class="hero-sub">Homogeneous flying modules that steer by shifting their center of mass, dock magnetically, and self-assemble into reconfigurable formations.</div>
+      <div class="hero-meta">
+        <a class="badge badge-hero waves-effect" href="/assets/pdf/ICRA22_MAS_1.pdf" target="_blank">Paper (PDF)</a>
+        <a class="badge badge-hero waves-effect" href="https://youtu.be/A5hvbpj6RA0" target="_blank">Video</a>
+        <span class="badge badge-hero">ICRA 2023</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="proj-article">
+      <a class="proj-back" href="/projects/">&larr; All projects</a>
+
+      <p class="proj-lead">
+        A normal drone is built for one job and grounded if a single part fails. CMAS asks a different question: what if a flying robot were
+        made of identical modules that could each fly on their own, snap together to lift more or do more, and rearrange themselves on the fly
+        &mdash; so the swarm adapts to the task instead of the other way around?
+      </p>
+
+      <!-- Problem -->
+      <section class="proj-section">
+        <h2>The problem<span class="sec-accent"></span></h2>
+        <p>
+          Off-the-shelf multirotors are fixed, task-specific designs with limited payload and endurance. Their capability is locked in at build
+          time, and a malfunction in any one component &mdash; a motor, a battery &mdash; can bring down the whole mission. Modularity is a
+          well-explored idea for ground, space, and healthcare robots, but has barely been applied to aerial systems, partly because single
+          propeller-modules usually cannot fly and navigate on their own.
+        </p>
+        <p>
+          The goal here was a genuinely modular aerial system: a set of <strong>homogeneous</strong> modules compact enough to fly individually,
+          cooperate to carry payloads or cover tasks, tolerate a failed unit by swapping in another, and reconfigure into different shapes for
+          different jobs &mdash; payload transport, inspection, search-and-rescue scanning, or deploying a sensor network.
+        </p>
+        <figure class="proj-figure">
+          <img src="/assets/img/proj_cmas.jpg" alt="A CMAS module: a coaxial contra-rotating motor on top, a flight controller and battery in the body, and a 2-DOF lower arm with a connector mechanism.">
+          <figcaption>A single CMAS module: a coaxial contra-rotating motor for thrust, a two-degree-of-freedom lower arm, and a magnetic connector that lets modules dock to each other &mdash; or to metal surfaces.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Approach -->
+      <section class="proj-section">
+        <h2>Our approach<span class="sec-accent"></span></h2>
+        <p>
+          Each CMAS module is built around three parts: a <strong>coaxial contra-rotating motor</strong> for propulsion, a
+          <strong>2-DOF lower arm</strong> that acts as the steering mechanism, and a <strong>magnetic connector</strong> that docks the module
+          to its peers or to metallic surfaces. The clever part is how it steers. Rather than differentially throttling several propellers like a
+          quadcopter, a module navigates by <strong>moving its own center of mass</strong> &mdash; much like shifting ballast in a ship.
+        </p>
+        <figure class="proj-figure">
+          <img src="/assets/img/cmas_nav.jpg" alt="How a CMAS module steers: moving the lower arm shifts the module's center of mass, tilting the coaxial motor; the resulting lift and drag forces drive it forward, backward, left, or right.">
+          <figcaption>Steering by center-of-mass. Actuating the 2-DOF lower arm shifts the module&rsquo;s center of mass, tilting the thrust axis. The resulting lift and drag forces push the module forward, backward, left, or right &mdash; no differential propellers required.</figcaption>
+        </figure>
+        <p>
+          Shifting the lower arm tilts the coaxial motor&rsquo;s axis; as air flows over the tilted body, lift and drag combine into a net force
+          that drives the module in the chosen direction. To build and change formations, a <strong>decentralized, asynchronous 3D path-planning
+          algorithm</strong> steers each module to its place in a target configuration while avoiding the other modules and obstacles &mdash; and
+          guarantees safe reconfiguration. The prototype weighs 0.83&nbsp;kg, carries a 0.30&nbsp;kg payload on roughly 1.43&nbsp;kg of measured
+          thrust, and flies about 7 minutes at full speed.
+        </p>
+      </section>
+
+      <!-- Results -->
+      <section class="proj-section">
+        <h2>Results<span class="sec-accent"></span></h2>
+        <p>
+          The real prototype was shown taking off and maneuvering in all four directions by center-of-mass control, and the reconfiguration
+          planner was evaluated in a 20&times;8&times;10&nbsp;m simulated environment seeded with ten static and ten dynamic obstacles (a dynamic
+          obstacle following a trefoil-knot path). Modules were assembled into 2-, 4-, 6-, and 16-module configurations.
+        </p>
+        <div class="stat-row">
+          <div class="stat-card"><div class="stat-num">100%</div><div class="stat-lab">configuration success in obstacle-free space, up to 16 modules</div></div>
+          <div class="stat-card"><div class="stat-num">95.62%</div><div class="stat-lab">modules reaching their target position (MAPC) in the hardest 16-module case</div></div>
+          <div class="stat-card"><div class="stat-num">1.43 kg</div><div class="stat-lab">measured thrust per 0.83&nbsp;kg module (0.30&nbsp;kg payload)</div></div>
+          <div class="stat-card"><div class="stat-num">~7 min</div><div class="stat-lab">flight time at full speed</div></div>
+        </div>
+        <figure class="proj-figure">
+          <img src="/assets/img/cmas_results.jpg" alt="Path-planning results: 2-, 4-, 6-, and 16-module configurations assembling while avoiding static and dynamic obstacles in simulation.">
+          <figcaption>Reconfiguration path planning. Modules route around static and dynamic obstacles to assemble 2-, 4-, 6-, and 16-module configurations. Success stays at 100% in open space and degrades gracefully as both module count and clutter rise.</figcaption>
+        </figure>
+        <p>
+          As expected, the task gets harder with more modules and more clutter: with both static and dynamic obstacles, success fell from 100%
+          for small teams toward 50% for a 16-module configuration, and assembly time grew from ~6&nbsp;s to ~53&nbsp;s. But even when a full
+          configuration was not completed, the <em>module-achieved-position</em> rate stayed around 95% &mdash; most modules still reached their
+          slots &mdash; which is exactly the kind of graceful degradation a fault-tolerant modular system should show.
+        </p>
+      </section>
+
+      <!-- Conclusion -->
+      <section class="proj-section">
+        <h2>In short<span class="sec-accent"></span></h2>
+        <p>
+          CMAS demonstrates a flying module that steers itself by shifting its center of mass, docks magnetically, and &mdash; coordinated by a
+          decentralized planner &mdash; cooperates with identical units to form and reconfigure aerial structures around obstacles. It is a step
+          toward versatile, fault-tolerant aerial robots whose capability is defined by how their modules are arranged, not fixed at the factory.
+        </p>
+      </section>
+
+      <div class="cta-wrap">
+        <a class="btn-paper" href="/assets/pdf/ICRA22_MAS_1.pdf" target="_blank">Read the full paper &rarr;</a>
+        <a class="btn-paper secondary" href="https://youtu.be/A5hvbpj6RA0" target="_blank">Watch the video</a>
+        <div class="cta-note">Coaxial Modular Aerial System and the Reconfiguration Applications &mdash; ICRA 2023.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; Copyright 2026 Syed Izzat Ullah.
+  </footer>
+
+  <!-- Core JavaScript Files -->
+  <script src="/assets/js/jquery.min.js" type="text/javascript"></script>
+  <script src="/assets/js/popper.min.js" type="text/javascript"></script>
+  <script src="/assets/js/bootstrap.min.js" type="text/javascript"></script>
+  <script src="/assets/js/mdb.min.js" type="text/javascript"></script>
+  <script src="/assets/js/common.js"></script>
+</body>
+</html>

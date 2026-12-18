@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <title>Syed Izzat Ullah | NanoBench</title>
+  <meta name="description" content="NanoBench: an open, multi-task benchmark dataset on the Crazyflie 2.1 nano-quadrotor — synchronized Vicon ground truth, IMU, onboard EKF, PID internals, and motor commands at 100 Hz for system identification, control, and state estimation.">
+
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons" />
+  <link rel="stylesheet" href="/assets/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/academicons.min.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/project.css">
+  <link rel="canonical" href="/projects/nanobench/">
+</head>
+<body>
+  <!-- Header -->
+  <nav id="navbar" class="navbar fixed-top navbar-expand-md grey lighten-5 z-depth-1 navbar-light">
+    <div class="container-fluid p-0">
+        <a class="navbar-brand title font-weight-lighter" href="/"><span class="font-weight-bold">Syed</span> Izzat Ullah</a>
+      <button class="navbar-toggler ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          <li class="nav-item "><a class="nav-link" href="/">About</a></li>
+          <li class="nav-item "><a class="nav-link" href="/cv/">Curriculum Vitae</a></li>
+          <li class="nav-item navbar-active font-weight-bold"><a class="nav-link" href="/projects/">Projects</a></li>
+          <li class="nav-item "><a class="nav-link" href="/publications/">Publications</a></li>
+          <li class="nav-item "><a class="nav-link" href="/teaching/">Teaching</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="proj-hero">
+    <video autoplay muted loop playsinline poster="/assets/img/proj_nanobench.jpg">
+      <source src="/assets/img/nanobench_demo_web.mp4" type="video/mp4">
+    </video>
+    <div class="hero-shade"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Aerial Robotics &middot; Datasets &amp; Benchmarks</div>
+      <h1><strong>NanoBench</strong></h1>
+      <div class="hero-sub">An open, multi-task benchmark that exposes the full closed-loop stack of a nano-quadrotor &mdash; for system identification, control, and state estimation.</div>
+      <div class="hero-meta">
+        <a class="badge badge-hero waves-effect" href="/assets/pdf/nanobench.pdf" target="_blank">Paper (PDF)</a>
+        <a class="badge badge-hero waves-effect" href="https://github.com/syediu/nanobench-iros2026" target="_blank">Dataset</a>
+        <a class="badge badge-hero waves-effect" href="/assets/img/nanobench_demo_web.mp4" target="_blank">Video</a>
+        <span class="badge badge-hero">Preprint &middot; 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="proj-article">
+      <a class="proj-back" href="/projects/">&larr; All projects</a>
+
+      <p class="proj-lead">
+        If you want to build better controllers or models for a tiny drone, you need data from a tiny drone &mdash; not a big one. NanoBench
+        is an open dataset recorded on a 27-gram Crazyflie that captures <em>everything</em> at once: where it was, what its sensors felt,
+        what its estimator believed, and exactly what its motors were told to do &mdash; all time-aligned, so researchers can finally compare
+        methods on the same footing.
+      </p>
+
+      <!-- Problem -->
+      <section class="proj-section">
+        <h2>The problem<span class="sec-accent"></span></h2>
+        <p>
+          Nano-quadrotors below 50&nbsp;grams &mdash; the platforms used across swarm robotics, embedded autonomy, and safe learning &mdash;
+          behave qualitatively differently from the heavier drones that most benchmarks target. Their small propellers operate at low Reynolds
+          numbers where aerodynamics get messy; their coreless DC motors have deadbands and lag; and their microcontrollers are too weak to run
+          anything but very lightweight estimators. Models and controllers tuned on larger vehicles simply do not transfer.
+        </p>
+        <p>
+          Yet there was <strong>no open dataset</strong> that exposes the full closed-loop stack on a commercially available nano platform.
+          Existing aerial benchmarks treat the vehicle as a passive sensor carrier: they record external motion but omit the actuator commands,
+          the controller internals, and the onboard estimator outputs needed to study dynamics, control, and estimation together. As a result,
+          every research group tested on its own private flights, and published numbers reflected hardware differences as much as algorithms.
+        </p>
+      </section>
+
+      <!-- Approach -->
+      <section class="proj-section">
+        <h2>What NanoBench is<span class="sec-accent"></span></h2>
+        <p>
+          NanoBench is an open, multi-task benchmark collected on the standard <strong>Crazyflie&nbsp;2.1</strong> in a Vicon motion-capture
+          arena. Every trajectory records, time-synchronized, the <strong>Vicon ground truth, raw IMU, onboard extended-Kalman-filter estimates,
+          PID controller internals, and motor PWM commands at 100&nbsp;Hz</strong>, alongside battery telemetry &mdash; so the entire
+          sense&ndash;estimate&ndash;control&ndash;actuate loop is visible in one aligned stream.
+        </p>
+        <figure class="proj-figure">
+          <img src="/assets/img/nb_dataset.jpg" alt="Twelve NanoBench trajectory types visualized from recorded Vicon data: circle, figure-8, oval, star, lissajous, staircase, trefoil, helix, random waypoint, multisine, linear ramp, and hover.">
+          <figcaption>The twelve trajectory types in NanoBench, grouped into three categories: excitation (system-ID), geometric tracking, and long battery-drain hovers &mdash; chosen to span the kinematic and electrical envelope of a nano-quadrotor.</figcaption>
+        </figure>
+        <p>
+          The flights are grouped into three families &mdash; broadband <em>excitation</em> for system identification, <em>geometric tracking</em>
+          at multiple speeds, and long <em>battery-drain</em> hovers that capture thrust degradation across a full single-cell discharge
+          (~4.2&nbsp;V down to ~3.1&nbsp;V). A cross-correlation procedure aligns the onboard and motion-capture clocks to <strong>sub-0.5&nbsp;ms</strong>,
+          which is what makes joint modeling of sensing, control, and actuation meaningful.
+        </p>
+        <p>
+          On top of the data, NanoBench defines standardized train/test splits, metrics, and open-source baseline implementations for
+          <strong>three tasks</strong>: nonlinear system identification, closed-loop controller benchmarking, and onboard state-estimation
+          assessment &mdash; establishing reference performance levels that future methods can be measured against.
+        </p>
+      </section>
+
+      <!-- Results -->
+      <section class="proj-section">
+        <h2>What it reveals<span class="sec-accent"></span></h2>
+        <div class="stat-row">
+          <div class="stat-card"><div class="stat-num">603,942</div><div class="stat-lab">synchronized samples at 100&nbsp;Hz (~97.5&nbsp;min of flight)</div></div>
+          <div class="stat-card"><div class="stat-num">12</div><div class="stat-lab">trajectory types across 3 benchmark task families</div></div>
+          <div class="stat-card"><div class="stat-num">&lt; 0.5 ms</div><div class="stat-lab">clock synchronization between onboard and Vicon time bases</div></div>
+          <div class="stat-card"><div class="stat-num">1st</div><div class="stat-lab">public nano-quadrotor dataset to jointly expose commands, controller internals, and estimator outputs with mm-accurate truth</div></div>
+        </div>
+        <p>
+          Running the baselines on NanoBench already surfaces findings that a motion-only dataset could never show. In system identification,
+          a first-principles physics model is sub-millimeter accurate for a single step but <em>diverges</em> beyond ~15 steps, while a hybrid
+          physics-plus-residual model achieves the lowest cumulative error &mdash; a clear, quantified boundary between analytical and learned
+          dynamics on this platform.
+        </p>
+        <figure class="proj-figure">
+          <img src="/assets/img/nb_task1.jpg" alt="Position mean-absolute-error versus prediction horizon for five system-identification baselines; the physics model is best at one step but grows fastest, the hybrid model has the lowest long-horizon error.">
+          <figcaption>System-identification task: position error as the forecast looks further ahead. The pure physics model wins at a single step but diverges; the hybrid physics&ndash;residual model achieves the best cumulative accuracy &mdash; the kind of trade-off NanoBench is built to quantify.</figcaption>
+        </figure>
+        <p>
+          The controller-benchmarking task is equally discriminating: it separates robust on-board controllers from methods that break down in
+          the narrow actuation limits of a sub-50&nbsp;gram vehicle (a sampling-based MPC baseline diverges on three-quarters of trajectories),
+          while the state-estimation task scores the onboard EKF against millimeter-accurate ground truth across speed regimes. Together these
+          establish the first shared yardstick for nano-scale aerial autonomy.
+        </p>
+      </section>
+
+      <!-- Conclusion -->
+      <section class="proj-section">
+        <h2>In short<span class="sec-accent"></span></h2>
+        <p>
+          NanoBench turns a commodity nano-quadrotor into a fully observable research testbed. By releasing synchronized actuator commands,
+          controller internals, estimator outputs, and millimeter-accurate ground truth &mdash; with open baselines and protocols for three
+          tasks &mdash; it lets the community study system identification, control, and state estimation for sub-50&nbsp;gram drones on common,
+          reproducible ground, instead of on private data that cannot be compared.
+        </p>
+      </section>
+
+      <div class="cta-wrap">
+        <a class="btn-paper" href="/assets/pdf/nanobench.pdf" target="_blank">Read the full paper &rarr;</a>
+        <a class="btn-paper secondary" href="https://github.com/syediu/nanobench-iros2026" target="_blank">Get the dataset</a>
+        <div class="cta-note">NanoBench: A Multi-Task Benchmark Dataset for Nano-Quadrotor System Identification, Control, and State Estimation.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; Copyright 2026 Syed Izzat Ullah.
+  </footer>
+
+  <!-- Core JavaScript Files -->
+  <script src="/assets/js/jquery.min.js" type="text/javascript"></script>
+  <script src="/assets/js/popper.min.js" type="text/javascript"></script>
+  <script src="/assets/js/bootstrap.min.js" type="text/javascript"></script>
+  <script src="/assets/js/mdb.min.js" type="text/javascript"></script>
+  <script src="/assets/js/common.js"></script>
+</body>
+</html>

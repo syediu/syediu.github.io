@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <title>Syed Izzat Ullah | SynTraG</title>
+  <meta name="description" content="SynTraG: an open-source parametric generator that synthesizes diverse 3D trajectories of non-cooperative aerial obstacles, so UAV trajectory-forecasting models can be trained and benchmarked where no real-world dataset exists.">
+
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons" />
+  <link rel="stylesheet" href="/assets/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/academicons.min.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/project.css">
+  <link rel="canonical" href="/projects/syntrag/">
+</head>
+<body>
+  <!-- Header -->
+  <nav id="navbar" class="navbar fixed-top navbar-expand-md grey lighten-5 z-depth-1 navbar-light">
+    <div class="container-fluid p-0">
+        <a class="navbar-brand title font-weight-lighter" href="/"><span class="font-weight-bold">Syed</span> Izzat Ullah</a>
+      <button class="navbar-toggler ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          <li class="nav-item "><a class="nav-link" href="/">About</a></li>
+          <li class="nav-item "><a class="nav-link" href="/cv/">Curriculum Vitae</a></li>
+          <li class="nav-item navbar-active font-weight-bold"><a class="nav-link" href="/projects/">Projects</a></li>
+          <li class="nav-item "><a class="nav-link" href="/publications/">Publications</a></li>
+          <li class="nav-item "><a class="nav-link" href="/teaching/">Teaching</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero (static figure) -->
+  <header class="proj-hero static">
+    <img class="hero-img" src="/assets/img/syntrag_hero.jpg" alt="An ego-UAV forecasting the future paths of non-cooperative aerial obstacles (a bird and an erratic drone) in an unstructured aerial environment.">
+    <div class="hero-shade"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Aerial Robotics &middot; Synthetic Data</div>
+      <h1><strong>SynTraG</strong></h1>
+      <div class="hero-sub">A synthetic trajectory generator for non-cooperative aerial obstacles &mdash; training data for UAV forecasting models, where none exists in the wild.</div>
+      <div class="hero-meta">
+        <a class="badge badge-hero waves-effect" href="/assets/pdf/syntrag.pdf" target="_blank">Paper (PDF)</a>
+        <a class="badge badge-hero waves-effect" href="https://github.com/syediu/SynTraG" target="_blank">Code</a>
+        <span class="badge badge-hero">Springer &middot; LACAR 2025</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="proj-article">
+      <a class="proj-back" href="/projects/">&larr; All projects</a>
+
+      <p class="proj-lead">
+        Modern trajectory-forecasting models are data-hungry &mdash; but there is no public dataset of how birds, stray drones, or
+        wind-tossed debris actually move through the air. SynTraG manufactures that data: a configurable generator that produces large,
+        diverse, labeled corpora of realistic 3D aerial motion, so forecasting models can be trained and compared fairly.
+      </p>
+
+      <!-- Problem -->
+      <section class="proj-section">
+        <h2>The problem<span class="sec-accent"></span></h2>
+        <p>
+          To avoid collisions, a UAV needs to predict the future path of nearby <strong>non-cooperative</strong> obstacles &mdash; agents that
+          share no intent and follow no road or air-traffic rules. The best predictors for this (recurrent and Transformer sequence models)
+          are powerful but only as good as the data they learn from, and they need <em>large, diverse</em> training sets to generalize across
+          motion patterns.
+        </p>
+        <p>
+          That data does not exist for the aerial domain. The big public trajectory datasets &mdash; nuScenes, the Waymo Open Motion Dataset
+          &mdash; are ground-based: planar, map-constrained, and governed by lane structure that has no counterpart in free flight. Collecting
+          real recordings of erratic, bio-inspired, or adversarial aerial motion is impractical: it raises ethical issues around wildlife,
+          safety hazards during flight, and the plain rarity of the collision-prone events you most want to learn from. Without such data,
+          every group trains and tests on its own private or ad-hoc traces, and results cannot be compared.
+        </p>
+      </section>
+
+      <!-- Approach -->
+      <section class="proj-section">
+        <h2>Our approach<span class="sec-accent"></span></h2>
+        <p>
+          SynTraG takes a <strong>first-principles, parametric</strong> route. Instead of trying to learn a generator from scarce real data, it
+          synthesizes trajectories directly from a small set of closed-form kinematic primitives, each driven by randomized parameters. Four
+          primitives form a basis for a wide range of aerial behavior:
+          <strong>straight-line</strong> (steady flight or a gliding path), <strong>sinusoidal</strong> (lateral, bird-like weaving),
+          <strong>trefoil-knot</strong> (complex looping, evasive maneuvers), and <strong>up-and-down</strong> (vertical undulation, flapping or
+          altitude changes).
+        </p>
+        <p>
+          For each sample, a primitive is drawn from a mixture prior and its parameters from configurable priors, and the state is then rolled
+          out through the primitive&rsquo;s kinematic equations with optional noise:
+        </p>
+        \[
+          k \sim \mathrm{Cat}(\boldsymbol{\pi}), \qquad \mathbf{s}_{t+\Delta t} \;=\; \Phi_k(\mathbf{s}_t, t; \varphi_k) \;+\; \boldsymbol{\varepsilon}_t
+        \]
+        <p>
+          The optional term \( \boldsymbol{\varepsilon}_t \) is <strong>heteroscedastic</strong> Gaussian noise whose variance grows with path
+          length &mdash; emulating GPS/IMU localization error &mdash; so the generated data carries realistic uncertainty for probabilistic
+          predictors. Because the mixture weights \( \boldsymbol{\pi} \) and the parameter priors are user-configurable, the same tool produces
+          balanced in-distribution training sets <em>and</em> deliberately shifted out-of-distribution test sets (e.g. hold out a whole motion
+          family) for stress-testing generalization.
+        </p>
+        <figure class="proj-figure">
+          <img src="/assets/img/syntrag_pipeline.png" alt="SynTraG seven-stage pipeline: configuration, random sampling of a primitive, one of four kinematic models, state-transition rollout, optional uncertainty injection, sequence partitioning into history and future, and paired-sample formation.">
+          <figcaption>The SynTraG pipeline. A primitive and its parameters are sampled, rolled out through closed-form kinematics, optionally perturbed by path-length-dependent noise, and partitioned into a 3&nbsp;s history / 5&nbsp;s future pair &mdash; repeated to build a balanced corpus.</figcaption>
+        </figure>
+      </section>
+
+      <!-- What you get -->
+      <section class="proj-section">
+        <h2>What you get<span class="sec-accent"></span></h2>
+        <div class="stat-row">
+          <div class="stat-card"><div class="stat-num">47,894</div><div class="stat-lab">trajectories in the released reference corpus</div></div>
+          <div class="stat-card"><div class="stat-num">4</div><div class="stat-lab">kinematic motion primitives, balanced by construction</div></div>
+          <div class="stat-card"><div class="stat-num">3 s &rarr; 5 s</div><div class="stat-lab">each sample: 3&nbsp;s observed history, 5&nbsp;s future to predict</div></div>
+          <div class="stat-card"><div class="stat-num">Open</div><div class="stat-lab">open-source generator + dataset for reproducible benchmarking</div></div>
+        </div>
+        <p>
+          The released dataset pairs a 3-second observation window (30 steps) with a 5-second prediction target (50 steps), balanced across the
+          four primitives and spanning a wide spread of speeds, amplitudes, curvatures, and initial positions. Each trajectory ships with its
+          \( \pm 1\sigma \) uncertainty envelope, ready to train and evaluate probabilistic forecasters.
+        </p>
+        <figure class="proj-figure">
+          <img src="/assets/img/syntrag_samples.jpg" alt="Representative 3D trajectories for the four SynTraG motion primitives — straight, sinusoid, trefoil, up-and-down — each shown as a single exemplar and as five samples, with observed history, ground-truth future, and uncertainty bands.">
+          <figcaption>Representative generated trajectories for each primitive, with observed history (solid), ground-truth future (dashed), and the heteroscedastic &plusmn;1&sigma; uncertainty band &mdash; from simple straight flight to complex trefoil loops and vertical oscillation.</figcaption>
+        </figure>
+        <p>
+          SynTraG was built to feed exactly this kind of model: it supplies the training corpus and augmentation used by
+          <a href="/projects/aerocast/">AeroCast</a>, the Transformer&ndash;MDN forecaster in the same line of work.
+        </p>
+      </section>
+
+      <!-- Conclusion -->
+      <section class="proj-section">
+        <h2>In short<span class="sec-accent"></span></h2>
+        <p>
+          SynTraG removes the data bottleneck that has held back aerial trajectory forecasting. By generating diverse, parameterized,
+          uncertainty-aware 3D motion from a handful of kinematic primitives &mdash; with explicit knobs for in- and out-of-distribution testing
+          &mdash; it gives the community a common, reproducible way to train and benchmark the next generation of collision-avoidance models for
+          non-cooperative airspace.
+        </p>
+      </section>
+
+      <div class="cta-wrap">
+        <a class="btn-paper" href="/assets/pdf/syntrag.pdf" target="_blank">Read the full paper &rarr;</a>
+        <a class="btn-paper secondary" href="https://github.com/syediu/SynTraG" target="_blank">Get the code</a>
+        <div class="cta-note">SynTraG: A Synthetic Trajectory Generator for Non-cooperative Dynamic Obstacles in UAV Navigation &mdash; Springer (LACAR 2025).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; Copyright 2026 Syed Izzat Ullah.
+  </footer>
+
+  <!-- Core JavaScript Files -->
+  <script src="/assets/js/jquery.min.js" type="text/javascript"></script>
+  <script src="/assets/js/popper.min.js" type="text/javascript"></script>
+  <script src="/assets/js/bootstrap.min.js" type="text/javascript"></script>
+  <script src="/assets/js/mdb.min.js" type="text/javascript"></script>
+  <script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_CHTML"></script>
+  <script src="/assets/js/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <title>Syed Izzat Ullah | POF+MADER</title>
+  <meta name="description" content="POF+MADER: a UAV trajectory planner that adds a real-time probabilistic obstacle filter to MADER, so a drone can plan around moving obstacles whose future paths are unknown — cutting collisions by 38.75% in simulation and 25% on hardware.">
+
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons" />
+  <link rel="stylesheet" href="/assets/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/academicons.min.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/project.css">
+  <link rel="canonical" href="/projects/pof-mader/">
+</head>
+<body>
+  <!-- Header -->
+  <nav id="navbar" class="navbar fixed-top navbar-expand-md grey lighten-5 z-depth-1 navbar-light">
+    <div class="container-fluid p-0">
+        <a class="navbar-brand title font-weight-lighter" href="/"><span class="font-weight-bold">Syed</span> Izzat Ullah</a>
+      <button class="navbar-toggler ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          <li class="nav-item "><a class="nav-link" href="/">About</a></li>
+          <li class="nav-item "><a class="nav-link" href="/cv/">Curriculum Vitae</a></li>
+          <li class="nav-item navbar-active font-weight-bold"><a class="nav-link" href="/projects/">Projects</a></li>
+          <li class="nav-item "><a class="nav-link" href="/publications/">Publications</a></li>
+          <li class="nav-item "><a class="nav-link" href="/teaching/">Teaching</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="proj-hero">
+    <iframe class="hero-yt" src="https://www.youtube.com/embed/H6U0xaZAJQM?autoplay=1&mute=1&loop=1&playlist=H6U0xaZAJQM&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&disablekb=1" allow="autoplay; encrypted-media" title="POF+MADER demonstration"></iframe>
+    <div class="hero-shade"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Aerial Robotics &middot; Motion Planning</div>
+      <h1><strong>POF+MADER</strong></h1>
+      <div class="hero-sub">Planning safe UAV trajectories around moving obstacles whose future paths are unknown &mdash; by giving the planner a probabilistic look ahead.</div>
+      <div class="hero-meta">
+        <a class="badge badge-hero waves-effect" href="/assets/pdf/POFMADER.pdf" target="_blank">Paper (PDF)</a>
+        <a class="badge badge-hero waves-effect" href="https://youtu.be/H6U0xaZAJQM" target="_blank">Video</a>
+        <span class="badge badge-hero">IEEE Access &middot; 2025</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="proj-article">
+      <a class="proj-back" href="/projects/">&larr; All projects</a>
+
+      <p class="proj-lead">
+        Most fast UAV planners assume they already know exactly where every moving obstacle is heading. Reality rarely cooperates.
+        POF+MADER drops that assumption: it tracks and forecasts nearby obstacles in real time, and feeds those predictions &mdash;
+        with their uncertainty &mdash; straight into the planner, so the drone can steer clear <em>before</em> a conflict happens.
+      </p>
+
+      <!-- Problem -->
+      <section class="proj-section">
+        <h2>The problem<span class="sec-accent"></span></h2>
+        <p>
+          State-of-the-art UAV trajectory optimizers such as <strong>MADER</strong> generate smooth, dynamically feasible, collision-free
+          paths through cluttered spaces &mdash; but they rely on a strong assumption: that the <em>future</em> trajectory of every dynamic
+          obstacle is known perfectly in advance. In the real world, a drone shares the air with <strong>non-cooperative</strong> obstacles
+          &mdash; other drones, birds, people, vehicles &mdash; that announce no intent and whose motion is only ever <em>measured</em>,
+          noisily, as it happens.
+        </p>
+        <p>
+          Without a forecast, a planner can only react to where an obstacle is <em>now</em>. At that point there is often too little time
+          to compute and execute a safe maneuver, and the result is near-misses or collisions &mdash; worse still when the position
+          measurements themselves are noisy. The goal of this work was to make a proactive planner practical on a small, resource-limited
+          UAV, without assuming perfect knowledge of the world.
+        </p>
+        <figure class="proj-figure">
+          <img src="/assets/img/proj_pofmader.jpg" alt="Several UAVs, each with a detection radius, tracking multiple moving obstacles and predicting their future paths to plan avoidance.">
+          <figcaption>Each UAV detects obstacles within its perception radius, estimates where they are going, and plans an avoidance trajectory &mdash; a decentralized, multi-agent setting with many simultaneously moving obstacles.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Approach -->
+      <section class="proj-section">
+        <h2>Our approach<span class="sec-accent"></span></h2>
+        <p>
+          POF+MADER couples a lightweight <strong>Probabilistic Obstacle Filter (POF)</strong> with MADER&rsquo;s optimization-based planner.
+          The filter does the forecasting; the planner turns those forecasts into hard, time-varying constraints. The two run together in a
+          real-time loop on each agent.
+        </p>
+        <figure class="proj-figure">
+          <img src="/assets/img/pofmader_arch.png" alt="POF+MADER architecture: a decentralized Kalman-filter bank forecasts each obstacle, and the predictions become time-varying occupancy constraints inside the MADER trajectory optimizer.">
+          <figcaption>The POF+MADER loop. For every obstacle inside its perception sphere, each agent runs a dedicated Kalman filter that estimates state and forecasts a short horizon; those predictions become time-varying occupancy constraints in MADER&rsquo;s optimization, which outputs a safe trajectory for the controller.</figcaption>
+        </figure>
+        <p>
+          <strong>Decentralized Kalman-filter tracking.</strong> Each agent runs an independent Kalman filter for every obstacle that enters
+          its perception sphere, using a constant-velocity motion model &mdash; a sensible, low-cost choice when the obstacle&rsquo;s intent is
+          unknown. The filter fuses noisy position measurements into a stable estimate of position and velocity, and its covariance gives a
+          running measure of how confident that estimate is.
+        </p>
+        <p>
+          <strong>An adaptive look-ahead.</strong> The filter then rolls its estimate forward in open loop to forecast the obstacle&rsquo;s path.
+          Crucially, the length of that forecast adapts to how fast the obstacle is actually moving:
+        </p>
+        \[
+          L \;=\; \max\!\left( L_{\min},\; \left\lceil \frac{\lVert \dot{\mathbf{q}}_m(t) \rVert \cdot T_{\text{plan}}}{d_{\text{step}}} \right\rceil \right)
+        \]
+        <p>
+          so fast obstacles get a longer heads-up (more time to react) while slow ones keep the computation cheap.
+        </p>
+        <p>
+          <strong>Forecasts become planning constraints.</strong> Each predicted obstacle position is inflated by a safety margin that grows
+          with the filter&rsquo;s own uncertainty, turned into a convex region, and injected into MADER as a time-varying obstacle-occupancy
+          constraint. A check&ndash;recheck step validates the optimized path against the predictions and reverts if a conflict slips through.
+          The planner is thus transformed from purely <em>reactive</em> to <em>proactive</em>: it bends the trajectory early, biasing toward
+          altitude or lateral evasions, while preserving smoothness. The same scheme plugs into the communication-robust RMADER variant
+          (POF+RMADER).
+        </p>
+      </section>
+
+      <!-- Results -->
+      <section class="proj-section">
+        <h2>Results<span class="sec-accent"></span></h2>
+        <p>
+          POF+MADER was benchmarked in simulation against MADER, RMADER, and EGO-Swarm across four obstacle motion types (straight-line,
+          sinusoid, vertical wave, trefoil-knot) and a range of speeds, with injected sensor noise (&sigma; = 0.2&ndash;0.5&nbsp;m) to mimic
+          real localization error &mdash; then validated on real Crazyflie&nbsp;2.1 drones in a VICON arena.
+        </p>
+        <div class="stat-row">
+          <div class="stat-card"><div class="stat-num">+38.75%</div><div class="stat-lab">success-rate gain in simulation (30% &rarr; 68.75%)</div></div>
+          <div class="stat-card"><div class="stat-num">10.3 &rarr; 3.9</div><div class="stat-lab">collisions per 10 runs, versus MADER</div></div>
+          <div class="stat-card"><div class="stat-num">80% vs 53%</div><div class="stat-lab">real-world success rate (POF+MADER vs MADER)</div></div>
+          <div class="stat-card"><div class="stat-num">+0.8%</div><div class="stat-lab">cost: a negligible increase in average navigation time</div></div>
+        </div>
+
+        <figure class="proj-figure">
+          <img src="/assets/img/pofmader_sim.jpg" alt="Bar chart of mean success rate across obstacle velocities in simulation: POF+MADER and POF+RMADER outperform MADER, RMADER, and EGO-Swarm at every speed.">
+          <figcaption>Simulated success rate across obstacle speeds. The POF-equipped planners (POF+MADER, POF+RMADER) stay safer than their baselines and EGO-Swarm at every velocity &mdash; the gap is largest where obstacles move fastest.</figcaption>
+        </figure>
+
+        <p>
+          The gains hold on real hardware. Across motion types and speeds, POF+MADER consistently reached the goal more often, with fewer
+          collisions and larger obstacle-separation margins than MADER &mdash; for example a 90% success rate versus 65% on a 1.5&nbsp;m/s
+          sinusoidal obstacle. And because the probabilistic filter &ldquo;sees through&rdquo; sensor noise, POF-based planning stayed robust
+          precisely where the baselines degraded most: under localization uncertainty.
+        </p>
+        <figure class="proj-figure">
+          <img src="/assets/img/pofmader_real.jpg" alt="Bar chart of mean success rate in real-world Crazyflie experiments at 0.5, 1.0 and 1.5 m/s: POF+MADER well above MADER at every speed.">
+          <figcaption>Real-world Crazyflie&nbsp;2.1 experiments. POF+MADER (hatched) outperforms MADER at every tested obstacle speed, confirming that the method works beyond simulation on a resource-constrained platform.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Conclusion -->
+      <section class="proj-section">
+        <h2>In short<span class="sec-accent"></span></h2>
+        <p>
+          POF+MADER shows that a small, decentralized probabilistic filter is enough to lift a strong but idealized planner into the messy
+          real world. By forecasting non-cooperative obstacles and folding that uncertainty into the optimization, the drone plans
+          <em>ahead</em> of conflicts instead of reacting to them &mdash; buying a large drop in collisions for almost no extra flight time,
+          and staying robust under the noisy perception that trips up reactive planners. It is light enough to run on a Crazyflie, which makes
+          proactive, uncertainty-aware planning accessible to everyday small UAVs.
+        </p>
+      </section>
+
+      <div class="cta-wrap">
+        <a class="btn-paper" href="/assets/pdf/POFMADER.pdf" target="_blank">Read the full paper &rarr;</a>
+        <div class="cta-note">POF+MADER: Trajectory Planner in Dynamic Environments with Improved Collision Avoidance &mdash; IEEE Access, 2025.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; Copyright 2026 Syed Izzat Ullah.
+  </footer>
+
+  <!-- Core JavaScript Files -->
+  <script src="/assets/js/jquery.min.js" type="text/javascript"></script>
+  <script src="/assets/js/popper.min.js" type="text/javascript"></script>
+  <script src="/assets/js/bootstrap.min.js" type="text/javascript"></script>
+  <script src="/assets/js/mdb.min.js" type="text/javascript"></script>
+  <script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_CHTML"></script>
+  <script src="/assets/js/common.js"></script>
+</body>
+</html>

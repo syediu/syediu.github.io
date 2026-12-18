@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <title>Syed Izzat Ullah | Heterogeneous Aerial–Ground Coordination</title>
+  <meta name="description" content="Ongoing postdoctoral work on coordinating heterogeneous teams of aerial and ground robots: Crazyflie quadrotors taking off from and landing on moving Leo Rovers using VICON-based cooperative localization, task allocation, and motion planning.">
+
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons" />
+  <link rel="stylesheet" href="/assets/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/academicons.min.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/project.css">
+  <link rel="canonical" href="/projects/aerial-ground-coordination/">
+</head>
+<body>
+  <!-- Header -->
+  <nav id="navbar" class="navbar fixed-top navbar-expand-md grey lighten-5 z-depth-1 navbar-light">
+    <div class="container-fluid p-0">
+        <a class="navbar-brand title font-weight-lighter" href="/"><span class="font-weight-bold">Syed</span> Izzat Ullah</a>
+      <button class="navbar-toggler ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          <li class="nav-item "><a class="nav-link" href="/">About</a></li>
+          <li class="nav-item "><a class="nav-link" href="/cv/">Curriculum Vitae</a></li>
+          <li class="nav-item navbar-active font-weight-bold"><a class="nav-link" href="/projects/">Projects</a></li>
+          <li class="nav-item "><a class="nav-link" href="/publications/">Publications</a></li>
+          <li class="nav-item "><a class="nav-link" href="/teaching/">Teaching</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero (static) -->
+  <header class="proj-hero static">
+    <img class="hero-img" src="/assets/img/proj_coordination.jpg" alt="">
+    <div class="hero-shade"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Multi-Robot Systems &middot; Postdoctoral Research</div>
+      <h1><strong>Aerial&ndash;Ground Coordination</strong></h1>
+      <div class="hero-sub">Coordinating heterogeneous teams of flying and driving robots &mdash; quadrotors that launch from, and land on, moving ground rovers.</div>
+      <div class="hero-meta">
+        <span class="badge badge-hero">Ongoing work</span>
+        <span class="badge badge-hero">Crazyflie &middot; Leo Rover &middot; VICON</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="proj-article">
+      <a class="proj-back" href="/projects/">&larr; All projects</a>
+
+      <p class="proj-lead">
+        Aerial and ground robots are good at different things: drones see far and move fast but run out of battery; rovers are slow but carry
+        payload and endure. This ongoing postdoctoral work is about making them act as one team &mdash; including the hardest moment, when a
+        quadrotor has to take off from and land back on a rover that is <em>still moving</em>.
+      </p>
+
+      <!-- Idea -->
+      <section class="proj-section">
+        <h2>The idea<span class="sec-accent"></span></h2>
+        <p>
+          A heterogeneous team &mdash; aerial plus ground robots &mdash; can do more together than either could alone, if they coordinate
+          tightly. The scenario I am building toward is deliberately demanding: <strong>two Crazyflie quadrotors take off from two moving Leo
+          Rovers, swap positions in flight, and land on the opposite rovers</strong>, all while the rovers keep driving. Getting that right
+          exercises the core problems of heterogeneous coordination &mdash; who does what, and how each robot moves &mdash; in one tight,
+          safety-critical maneuver.
+        </p>
+      </section>
+
+      <!-- What I'm building -->
+      <section class="proj-section">
+        <h2>What I&rsquo;m building<span class="sec-accent"></span></h2>
+        <p>
+          The work combines three ingredients:
+        </p>
+        <p>
+          <strong>Cooperative localization.</strong> Every robot&rsquo;s pose is tracked in a shared frame using a VICON motion-capture system,
+          so an aerial robot can target a moving landing platform precisely and the whole team reasons about the same world.
+        </p>
+        <p>
+          <strong>Task allocation.</strong> Deciding which quadrotor pairs with which rover, and when to launch, swap, and land &mdash; so the
+          team&rsquo;s goals are met without conflicts.
+        </p>
+        <p>
+          <strong>Motion planning for the team.</strong> Generating safe, dynamically feasible trajectories for the quadrotors relative to moving
+          ground platforms &mdash; building on my earlier work on uncertainty-aware UAV planning in
+          <a href="/projects/pof-mader/">POF+MADER</a> and trajectory forecasting in <a href="/projects/aerocast/">AeroCast</a>.
+        </p>
+      </section>
+
+      <!-- Status -->
+      <section class="proj-section">
+        <h2>Status<span class="sec-accent"></span></h2>
+        <p>
+          This is active research, so there is no paper to point to yet &mdash; this page will grow with figures, video, and results as the work
+          matures. In the meantime, the <a href="/projects/">projects</a> page and my <a href="/publications/">publications</a> cover the
+          UAV planning and forecasting foundations this builds on.
+        </p>
+      </section>
+
+      <div class="cta-wrap">
+        <a class="btn-paper secondary" href="/projects/">&larr; Back to all projects</a>
+        <div class="cta-note">Part of ongoing postdoctoral research on task allocation and motion planning for heterogeneous aerial&ndash;ground robot teams.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; Copyright 2026 Syed Izzat Ullah.
+  </footer>
+
+  <!-- Core JavaScript Files -->
+  <script src="/assets/js/jquery.min.js" type="text/javascript"></script>
+  <script src="/assets/js/popper.min.js" type="text/javascript"></script>
+  <script src="/assets/js/bootstrap.min.js" type="text/javascript"></script>
+  <script src="/assets/js/mdb.min.js" type="text/javascript"></script>
+  <script src="/assets/js/common.js"></script>
+</body>
+</html>

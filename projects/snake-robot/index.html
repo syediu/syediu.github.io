@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <title>Syed Izzat Ullah | Search-and-Rescue Snake Robot</title>
+  <meta name="description" content="An autonomous snake robot for urban search and rescue that maps an unknown environment in 3D from a single stereo camera and plans an obstacle-free path with Informed-RRT*, paired with a model-free Double Deep Q-Learning motion policy.">
+
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons" />
+  <link rel="stylesheet" href="/assets/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/academicons.min.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/project.css">
+  <link rel="canonical" href="/projects/snake-robot/">
+</head>
+<body>
+  <!-- Header -->
+  <nav id="navbar" class="navbar fixed-top navbar-expand-md grey lighten-5 z-depth-1 navbar-light">
+    <div class="container-fluid p-0">
+        <a class="navbar-brand title font-weight-lighter" href="/"><span class="font-weight-bold">Syed</span> Izzat Ullah</a>
+      <button class="navbar-toggler ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          <li class="nav-item "><a class="nav-link" href="/">About</a></li>
+          <li class="nav-item "><a class="nav-link" href="/cv/">Curriculum Vitae</a></li>
+          <li class="nav-item navbar-active font-weight-bold"><a class="nav-link" href="/projects/">Projects</a></li>
+          <li class="nav-item "><a class="nav-link" href="/publications/">Publications</a></li>
+          <li class="nav-item "><a class="nav-link" href="/teaching/">Teaching</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="proj-hero">
+    <iframe class="hero-yt" src="https://www.youtube.com/embed/4XGeYE2hEUY?autoplay=1&mute=1&loop=1&playlist=4XGeYE2hEUY&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&disablekb=1" allow="autoplay; encrypted-media" title="Search-and-rescue snake robot demonstration"></iframe>
+    <div class="hero-shade"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Mobile Robotics &middot; Search &amp; Rescue</div>
+      <h1><strong>Autonomous Snake Robot</strong></h1>
+      <div class="hero-sub">A limbless robot that maps a collapsed, unknown environment in 3D and plans its own way to a trapped survivor &mdash; using just one camera.</div>
+      <div class="hero-meta">
+        <a class="badge badge-hero waves-effect" href="/assets/pdf/carl_snake_ppr.pdf" target="_blank">Navigation Paper</a>
+        <a class="badge badge-hero waves-effect" href="/assets/pdf/ppr1.pdf" target="_blank">DDQN Paper</a>
+        <a class="badge badge-hero waves-effect" href="https://www.youtube.com/watch?v=4XGeYE2hEUY" target="_blank">Video</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="proj-article">
+      <a class="proj-back" href="/projects/">&larr; All projects</a>
+
+      <p class="proj-lead">
+        After a building collapses, the people most likely to find survivors are also the ones most at risk &mdash; crawling into unstable
+        rubble against the clock. A snake robot can go where they can&rsquo;t. This project gave one the autonomy to explore an unknown,
+        maze-like space on its own: building a 3D map, finding a trapped survivor, and planning a safe path to reach them.
+      </p>
+
+      <!-- Problem -->
+      <section class="proj-section">
+        <h2>The problem<span class="sec-accent"></span></h2>
+        <p>
+          In urban search and rescue, survival odds drop sharply after the first 48 hours, yet moving through a collapsed structure can trigger
+          further collapse and endanger rescuers and dogs alike. A small, agile robot that can slip into tight void spaces to locate survivors,
+          assess structural damage, and even carry in water, medicine, or a communication device would be invaluable.
+        </p>
+        <p>
+          <strong>Snake robots</strong> &mdash; limbless, biologically inspired mechanisms &mdash; are ideally shaped for this: they adapt to
+          rough, cluttered terrain that stops wheeled and tracked robots. But that advantage comes with a hard control problem. A snake robot is
+          a chain of many joints with no wheels or legs, so making one navigate and map an <em>unknown</em> environment autonomously, rather than
+          just generating gaits in the open, is a genuine challenge.
+        </p>
+        <figure class="proj-figure">
+          <img src="/assets/img/snake_robot.jpg" alt="The modular snake robot used in simulation: eleven serially connected single-DOF joints with a camera head module.">
+          <figcaption>The snake robot: eleven serially connected one-DOF modules with a purpose-built head that carries a stereo camera &mdash; its only perception sensor.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Approach -->
+      <section class="proj-section">
+        <h2>Our approach<span class="sec-accent"></span></h2>
+        <p>
+          The robot navigates using a <strong>single stereo camera</strong> as its only sensor, inside a pipeline of three stages. First, the
+          camera&rsquo;s local point cloud is fused, over time, into a global <strong>3D Octomap</strong> of the environment as the robot moves
+          (built in ROS, with no prior map). Second, an <strong>Informed-RRT*</strong> planner searches that map for an obstacle-free path from the
+          robot&rsquo;s current position to the goal. Third, a path-following strategy drives the body along the route using three locomotion gaits
+          &mdash; rectilinear, clockwise, and counter-clockwise.
+        </p>
+        <figure class="proj-figure">
+          <img src="/assets/img/snake_pipeline.jpg" alt="Planner architecture: a global path planner using Informed-RRT* with linear interpolation feeds a local motion planner that selects forward, clockwise, or counter-clockwise locomotion based on perspective angle and thresholds.">
+          <figcaption>The two-level planner. A global planner (Informed-RRT* + smoothing) produces an obstacle-free path; a local motion planner then chooses forward, clockwise, or counter-clockwise locomotion from the robot&rsquo;s heading relative to the next waypoint.</figcaption>
+        </figure>
+        <p>
+          Alongside the map-based planner, a companion method replaces hand-designed control with learning: a <strong>model-free Double Deep
+          Q-Learning (DDQN)</strong> policy that learns to reach a goal in as few steps as possible by aligning the snake&rsquo;s heading toward
+          the target through its locomotion gaits. Reducing the state space to the heading-to-goal angle keeps the reinforcement-learning problem
+          small enough to converge, and makes the learned policy transfer across different terrains it was never explicitly tuned for.
+        </p>
+      </section>
+
+      <!-- Results -->
+      <section class="proj-section">
+        <h2>Results<span class="sec-accent"></span></h2>
+        <p>
+          The full navigation framework was built and tested in a maze environment in CoppeliaSim with ROS on Linux. With no prior knowledge of
+          the layout, the robot incrementally reconstructs the whole maze in 3D while driving itself from start to goal &mdash; the map it leaves
+          behind then lets rescuers reach the survivor by the shortest route.
+        </p>
+        <div class="stat-row">
+          <div class="stat-card"><div class="stat-num">1 camera</div><div class="stat-lab">single stereo camera for both mapping and obstacle avoidance</div></div>
+          <div class="stat-card"><div class="stat-num">~5 cm</div><div class="stat-lab">mean path-following error along planned waypoints</div></div>
+          <div class="stat-card"><div class="stat-num">up to 100%</div><div class="stat-lab">DDQN goal-reaching success across five terrains (98% on the hardest)</div></div>
+          <div class="stat-card"><div class="stat-num">3D map</div><div class="stat-lab">full environment reconstructed online, with no a-priori map</div></div>
+        </div>
+        <figure class="proj-figure">
+          <img src="/assets/img/snake_nav.jpg" alt="Time sequence of the snake robot building a 3D point-cloud map (top) while navigating a maze in simulation (bottom), from start to 'robot reached' the goal.">
+          <figcaption>Online mapping and navigation over time. The top row shows the 3D map growing from the stereo camera as the robot explores; the bottom row shows the robot threading the maze until it reaches the goal (survivor) location.</figcaption>
+        </figure>
+        <p>
+          Across five experiments the system reliably planned a near-optimal, obstacle-free path through the cluttered 3D environment. The
+          learning-based DDQN motion planner was equally strong on its own axis: it reached the goal with up to 100% success across concrete,
+          default, metallic, mud, and wooden terrains &mdash; failing on just a single episode of the hardest (wooden) terrain for 98% overall.
+        </p>
+      </section>
+
+      <!-- Conclusion -->
+      <section class="proj-section">
+        <h2>In short<span class="sec-accent"></span></h2>
+        <p>
+          This work turned a many-jointed snake robot into an autonomous explorer for search and rescue: it maps an unknown, collapsed-style
+          environment in 3D from a single camera, plans a safe path to a survivor, and can even learn its motion policy end-to-end with
+          reinforcement learning. It is a step toward robots that can go into the places human rescuers shouldn&rsquo;t &mdash; and come back with
+          a map.
+        </p>
+      </section>
+
+      <div class="cta-wrap">
+        <a class="btn-paper" href="/assets/pdf/carl_snake_ppr.pdf" target="_blank">Read the navigation paper &rarr;</a>
+        <a class="btn-paper secondary" href="/assets/pdf/ppr1.pdf" target="_blank">Read the DDQN paper</a>
+        <div class="cta-note">Autonomous Navigation and Mapping of Snake Robots for Urban Search and Rescue &middot; Motion Planning for a Snake Robot using Double Deep Q-Learning (ICAI 2021).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; Copyright 2026 Syed Izzat Ullah.
+  </footer>
+
+  <!-- Core JavaScript Files -->
+  <script src="/assets/js/jquery.min.js" type="text/javascript"></script>
+  <script src="/assets/js/popper.min.js" type="text/javascript"></script>
+  <script src="/assets/js/bootstrap.min.js" type="text/javascript"></script>
+  <script src="/assets/js/mdb.min.js" type="text/javascript"></script>
+  <script src="/assets/js/common.js"></script>
+</body>
+</html>
