@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-  <title>Otilia Stretcu | projects</title>
-  <meta name="description" content="This is the personal website of Otilia Stretcu">
+  <title>Syed Izzat Ullah | Projects</title>
+  <meta name="description" content="Robotics and machine-learning projects by Syed Izzat Ullah: UAV trajectory planning, probabilistic forecasting, open datasets and benchmarks, multi-robot coordination, and search-and-rescue robots.">
 
   <!-- Fonts and Icons -->
   <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons" />
@@ -20,65 +20,31 @@
   <!-- Header -->
   <nav id="navbar" class="navbar fixed-top navbar-expand-md grey lighten-5 z-depth-1 navbar-light">
     <div class="container-fluid p-0">
-      
-        <a class="navbar-brand title font-weight-lighter" href="/"><span class="font-weight-bold">Otilia</span> Stretcu</a>
-      
+
+        <a class="navbar-brand title font-weight-lighter" href="/"><span class="font-weight-bold">Syed</span> Izzat Ullah</a>
+
       <button class="navbar-toggler ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse text-right" id="navbarNav">
         <ul class="navbar-nav ml-auto flex-nowrap">
           <li class="nav-item ">
-            <a class="nav-link" href="/">
-              about
-              
+            <a class="nav-link" href="/">About</a>
+          </li>
+          <li class="nav-item ">
+            <a class="nav-link" href="/cv/">Curriculum Vitae</a>
+          </li>
+          <li class="nav-item navbar-active font-weight-bold">
+            <a class="nav-link" href="/projects/">Projects
+              <span class="sr-only">(current)</span>
             </a>
           </li>
-          
-            
-          
-            
-              <li class="nav-item ">
-                  <a class="nav-link" href="/cv/">
-                    curriculum vitae
-                    
-                  </a>
-              </li>
-            
-          
-            
-          
-            
-              <li class="nav-item navbar-active font-weight-bold">
-                  <a class="nav-link" href="/projects/">
-                    projects
-                    
-                      <span class="sr-only">(current)</span>
-                    
-                  </a>
-              </li>
-            
-          
-            
-              <li class="nav-item ">
-                  <a class="nav-link" href="/publications/">
-                    publications
-                    
-                  </a>
-              </li>
-            
-          
-            
-              <li class="nav-item ">
-                  <a class="nav-link" href="/teaching/">
-                    teaching
-                    
-                  </a>
-              </li>
-            
-          
-            
-          
+          <li class="nav-item ">
+            <a class="nav-link" href="/publications/">Publications</a>
+          </li>
+          <li class="nav-item ">
+            <a class="nav-link" href="/teaching/">Teaching</a>
+          </li>
         </ul>
       </div>
     </div>
@@ -93,50 +59,119 @@
 
   <!-- Content -->
   <div class="content">
-    
-  <h1>projects</h1>
-  <h6>some of the projects I have worked on</h6>
+
+  <h1>Projects</h1>
+  <h6>Selected robotics and machine-learning systems I have built, in research and in the field.</h6>
 
 
 <div id="projects" class="row mt-2 pt-3" style="overflow: visible !important;">
-  
-  
+
     <div class="project-card">
-      
-        <a href="/projects/2_livex/">
-      
-        <div class="card">
-          <img class="card-img-top" src="/assets/img/livex.jpg" alt="project thumbnail" />
-          <div class="card-body">
-            <h5 class="card-title text-lowercase">LiveX Learning Platform</h5>
-            <p class="card-text">Educational platform, providing interactive and cost-efficient educational science experiments by using IQubes, off-the-shelf devices and the cloud.</p>
-            <div class="row ml-1 mr-1 p-0">
-              
-              
-            </div>
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">POF+MADER — Planning under perception uncertainty</h5>
+          <p class="card-text">A UAV trajectory planner that fuses a real-time, Kalman-filter-based probabilistic obstacle filter with an optimization-based planning core, replacing MADER's assumption of perfect obstacle knowledge. Reduced collision rate by 38.75% in simulation and 25% on Crazyflie hardware. <em>IEEE Access, 2025.</em></p>
+          <div class="row ml-1 mr-1 p-0">
+            <a class="badge grey waves-effect font-weight-light mr-1" href="/assets/pdf/POFMADER.pdf" target="_blank">PDF</a>
+            <a class="badge grey waves-effect font-weight-light mr-1" href="https://ieeexplore.ieee.org/document/11309715" target="_blank">IEEE</a>
+            <a class="badge grey waves-effect font-weight-light mr-1" href="https://youtu.be/H6U0xaZAJQM" target="_blank">Video</a>
           </div>
         </div>
-      </a>
+      </div>
     </div>
-  
+
     <div class="project-card">
-      
-        <a href="https://sites.google.com/site/multipleframesmatching/" target="_blank">
-      
-        <div class="card">
-          <img class="card-img-top" src="/assets/img/videopca.png" alt="project thumbnail" />
-          <div class="card-body">
-            <h5 class="card-title text-lowercase">Foreground Objects Discovery in Video</h5>
-            <p class="card-text">Computer Vision research on automatic discovery of foreground objects in videos.</p>
-            <div class="row ml-1 mr-1 p-0">
-              
-              
-            </div>
+      <div class="card">
+        <img class="card-img-top" src="/assets/img/proj_aerocast.jpg" alt="AeroCast trajectory forecasting" />
+        <div class="card-body">
+          <h5 class="card-title">AeroCast — Probabilistic 3D trajectory forecasting</h5>
+          <p class="card-text">A Transformer encoder with a Mixture Density Network head that predicts Gaussian-mixture distributions over the future motion of non-cooperative aerial obstacles — cutting displacement error by ~50% over recurrent baselines at ~0.1 ms inference. <em>IEEE TAES, under review.</em></p>
+          <div class="row ml-1 mr-1 p-0">
+            <a class="badge grey waves-effect font-weight-light mr-1" href="https://arxiv.org/abs/2606.25122" target="_blank">Preprint</a>
+            <a class="badge grey waves-effect font-weight-light mr-1" href="/assets/img/aerocast_circle_web.mp4" target="_blank">Video</a>
           </div>
         </div>
-      </a>
+      </div>
     </div>
-  
+
+    <div class="project-card">
+      <div class="card">
+        <img class="card-img-top" src="/assets/img/proj_nanobench.jpg" alt="NanoBench Crazyflie benchmark" />
+        <div class="card-body">
+          <h5 class="card-title">NanoBench — Nano-quadrotor benchmark dataset</h5>
+          <p class="card-text">An open multi-task benchmark of 172 Crazyflie 2.1 flights with synchronized Vicon ground truth, raw IMU, onboard EKF estimates, PID controller internals, and motor PWM commands at 100 Hz — for system identification, control, and state estimation. <em>ICRA 2027, under review.</em></p>
+          <div class="row ml-1 mr-1 p-0">
+            <a class="badge grey waves-effect font-weight-light mr-1" href="https://arxiv.org/abs/2603.09908" target="_blank">Preprint</a>
+            <a class="badge grey waves-effect font-weight-light mr-1" href="/assets/img/nanobench_demo_web.mp4" target="_blank">Video</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">SynTraG — Synthetic trajectory generator</h5>
+          <p class="card-text">An open-source parametric generator that produces configurable 3D corpora of non-cooperative aerial motion by mixing kinematic primitives with heteroscedastic noise. Released with a sample of 47,894 trajectories for training and benchmarking UAV forecasting models. <em>Springer, 2026.</em></p>
+          <div class="row ml-1 mr-1 p-0">
+            <a class="badge grey waves-effect font-weight-light mr-1" href="https://github.com/syediu/SynTraG" target="_blank">Code</a>
+            <a class="badge grey waves-effect font-weight-light mr-1" href="/assets/pdf/syntrag.pdf" target="_blank">PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Heterogeneous aerial–ground coordination</h5>
+          <p class="card-text">A multi-robot coordination system in which two Crazyflie quadrotors take off from two moving Leo Rovers, swap positions in flight, and land on the opposite rovers using VICON-based cooperative localization — part of ongoing postdoctoral work on task allocation and motion planning for heterogeneous teams.</p>
+          <div class="row ml-1 mr-1 p-0">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Coaxial Modular Aerial System (CMAS)</h5>
+          <p class="card-text">A modular aerial system of homogeneous, center-of-mass-driven modules that connect magnetically and reconfigure for payload transport, inspection, and manipulation, coordinated by a decentralized, asynchronous 3D path planner. <em>ICRA 2023.</em></p>
+          <div class="row ml-1 mr-1 p-0">
+            <a class="badge grey waves-effect font-weight-light mr-1" href="/assets/pdf/ICRA22_MAS_1.pdf" target="_blank">PDF</a>
+            <a class="badge grey waves-effect font-weight-light mr-1" href="https://youtu.be/A5hvbpj6RA0" target="_blank">Video</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Autonomous search-and-rescue snake robot</h5>
+          <p class="card-text">An autonomous snake robot for urban search and rescue that navigates unknown environments while building a 3D map (CoppeliaSim / ROS), paired with a model-free Double Deep Q-Learning motion-planning policy reaching goals with up to 100% success across varied simulated terrains.</p>
+          <div class="row ml-1 mr-1 p-0">
+            <a class="badge grey waves-effect font-weight-light mr-1" href="/assets/pdf/carl_snake_ppr.pdf" target="_blank">USAR Paper</a>
+            <a class="badge grey waves-effect font-weight-light mr-1" href="/assets/pdf/ppr1.pdf" target="_blank">DDQN Paper</a>
+            <a class="badge grey waves-effect font-weight-light mr-1" href="https://www.youtube.com/watch?v=4XGeYE2hEUY" target="_blank">Video</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Vision-based MAV navigation in canal environments</h5>
+          <p class="card-text">A micro-aerial-vehicle framework that autonomously navigates cluttered, GPS-denied canal environments and builds a complete 3D map for infrastructure inspection, combining Octomap mapping, Informed-RRT* planning with replanning, and AirSim / Unreal Engine simulation on ROS. <em>M.S. thesis / ICRAI 2023.</em></p>
+          <div class="row ml-1 mr-1 p-0">
+            <a class="badge grey waves-effect font-weight-light mr-1" href="/assets/pdf/MS_ICRAI23.pdf" target="_blank">PDF</a>
+            <a class="badge grey waves-effect font-weight-light mr-1" href="https://www.youtube.com/watch?v=Jb0h1OKiM3s" target="_blank">Video</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
 </div>
 
 
@@ -144,9 +179,9 @@
 
   <!-- Footer -->
   <footer>
-    &copy; Copyright 2021 Otilia Stretcu.
-    
-    
+    &copy; Copyright 2026 Syed Izzat Ullah.
+
+
   </footer>
 
   <!-- Core JavaScript Files -->
@@ -168,13 +203,13 @@
       var progressBar = $('#progress');
       progressBar.css({ 'top': navbarHeight });
       var getMax = function() { return $(document).height() - $(window).height(); }
-      var getValue = function() { return $(window).scrollTop(); }   
+      var getValue = function() { return $(window).scrollTop(); }
       // Check if the browser supports the progress element.
       if ('max' in document.createElement('progress')) {
         // Set the 'max' attribute for the first time.
         progressBar.attr({ max: getMax() });
         progressBar.attr({ value: getValue() });
-    
+
         $(document).on('scroll', function() {
           // On scroll only the 'value' attribute needs to be calculated.
           progressBar.attr({ value: getValue() });
@@ -214,30 +249,9 @@
   <script src="/assets/js/highlight.pack.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
 
-  <!-- Script Used for Randomizing the Projects Order -->
-  <!-- <script type="text/javascript">
-    $.fn.shuffleChildren = function() {
-      $.each(this.get(), function(index, el) {
-        var $el = $(el);
-        var $find = $el.children();
-
-        $find.sort(function() {
-          return 0.5 - Math.random();
-        });
-
-        $el.empty();
-        $find.appendTo($el);
-      });
-    };
-    $("#projects").shuffleChildren();
-  </script> -->
-
   <!-- Project Cards Layout -->
   <script type="text/javascript">
     var $grid = $('#projects');
-
-    // $grid.masonry({ percentPosition: true });
-    // $grid.masonry('layout');
 
     // Trigger after images load.
     $grid.imagesLoaded().progress(function() {
@@ -251,16 +265,6 @@
     $(function () {
       $('[data-toggle="tooltip"]').tooltip()
     })
-  </script>
-
-  <!-- Google Analytics -->
-  <script>
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-    ga('create', '', 'auto');
-    ga('send', 'pageview');
   </script>
 </body>
 </html>
