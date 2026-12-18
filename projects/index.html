@@ -15,6 +15,89 @@
   <link rel="stylesheet" href="/assets/css/academicons.min.css">
   <link rel="stylesheet" href="/assets/css/main.css">
   <link rel="canonical" href="/projects/">
+
+  <style>
+    /* ---- Uniform project card grid (scoped) ---- */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.6rem;
+      margin-top: 1.6rem;
+    }
+    .pcard {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: #fff;
+      border: 1px solid #e9ebee;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(20,25,33,.05);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .pcard:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(20,25,33,.12); }
+    .pcard-media {
+      display: block;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #f3f4f6;
+      overflow: hidden;
+    }
+    .pcard-media img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .3s ease;
+    }
+    .pcard:hover .pcard-media img { transform: scale(1.04); }
+    .pcard-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      padding: 1.1rem 1.15rem 1rem;
+    }
+    .pcard-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 .5rem 0;
+      color: #1d2128;
+      min-height: 2.8em;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .pcard-title a { color: inherit; }
+    .pcard-title a:hover { color: #c0392b; text-decoration: none; }
+    .pcard-text {
+      font-size: .92rem;
+      line-height: 1.55;
+      color: #5b6370;
+      margin: 0 0 1rem 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .pcard-foot {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      flex-wrap: wrap;
+    }
+    .pcard-tags { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .pcard-tags .badge { font-size: .72rem; padding: .42em .62em; margin: 0; }
+    .pcard-more {
+      font-size: .85rem; font-weight: 600; color: #c0392b;
+      white-space: nowrap; text-decoration: none;
+    }
+    .pcard-more:hover { color: #96271c; text-decoration: none; }
+    .pcard-more.disabled { color: #aab0b8; pointer-events: none; }
+  </style>
 </head>
 <body>
   <!-- Header -->
@@ -64,115 +147,141 @@
   <h6>Selected robotics and machine-learning systems I have built, in research and in the field.</h6>
 
 
-<div id="projects" class="row mt-2 pt-3" style="overflow: visible !important;">
+<div id="projects" class="proj-grid">
 
-    <div class="project-card">
-      <div class="card">
-        <img class="card-img-top" src="/assets/img/proj_pofmader.jpg" alt="POF+MADER multi-UAV planning under perception uncertainty" />
-        <div class="card-body">
-          <h5 class="card-title">POF+MADER — Planning under perception uncertainty</h5>
-          <p class="card-text">A UAV trajectory planner that fuses a real-time, Kalman-filter-based probabilistic obstacle filter with an optimization-based planning core, replacing MADER's assumption of perfect obstacle knowledge. Reduced collision rate by 38.75% in simulation and 25% on Crazyflie hardware. <em>IEEE Access, 2025.</em></p>
-          <div class="row ml-1 mr-1 p-0">
-            <a class="badge grey waves-effect font-weight-light mr-1" href="/assets/pdf/POFMADER.pdf" target="_blank">PDF</a>
-            <a class="badge grey waves-effect font-weight-light mr-1" href="https://ieeexplore.ieee.org/document/11309715" target="_blank">IEEE</a>
-            <a class="badge grey waves-effect font-weight-light mr-1" href="https://youtu.be/H6U0xaZAJQM" target="_blank">Video</a>
+    <div class="pcard">
+      <a class="pcard-media" href="/projects/pof-mader/">
+        <img src="/assets/img/proj_pofmader.jpg" alt="POF+MADER multi-UAV planning under perception uncertainty" />
+      </a>
+      <div class="pcard-body">
+        <h5 class="pcard-title"><a href="/projects/pof-mader/">POF+MADER — Planning under perception uncertainty</a></h5>
+        <p class="pcard-text">A UAV trajectory planner that fuses a real-time, Kalman-filter-based probabilistic obstacle filter with an optimization-based planning core, replacing MADER's assumption of perfect obstacle knowledge. Reduced collision rate by 38.75% in simulation and 25% on Crazyflie hardware.</p>
+        <div class="pcard-foot">
+          <div class="pcard-tags">
+            <a class="badge grey waves-effect font-weight-light" href="/assets/pdf/POFMADER.pdf" target="_blank">PDF</a>
+            <a class="badge grey waves-effect font-weight-light" href="https://ieeexplore.ieee.org/document/11309715" target="_blank">IEEE</a>
+            <a class="badge grey waves-effect font-weight-light" href="https://youtu.be/H6U0xaZAJQM" target="_blank">Video</a>
           </div>
+          <a class="pcard-more" href="/projects/pof-mader/">Read more &rarr;</a>
         </div>
       </div>
     </div>
 
-    <div class="project-card">
-      <div class="card">
-        <img class="card-img-top" src="/assets/img/proj_aerocast.jpg" alt="AeroCast trajectory forecasting" />
-        <div class="card-body">
-          <h5 class="card-title">AeroCast — Probabilistic 3D trajectory forecasting</h5>
-          <p class="card-text">A Transformer encoder with a Mixture Density Network head that predicts Gaussian-mixture distributions over the future motion of non-cooperative aerial obstacles — cutting displacement error by ~50% over recurrent baselines at ~0.1 ms inference. <em>IEEE TAES, under review.</em></p>
-          <div class="row ml-1 mr-1 p-0">
-            <a class="badge grey waves-effect font-weight-light mr-1" href="https://arxiv.org/abs/2606.25122" target="_blank">Preprint</a>
-            <a class="badge grey waves-effect font-weight-light mr-1" href="/assets/img/aerocast_circle_web.mp4" target="_blank">Video</a>
+    <div class="pcard">
+      <a class="pcard-media" href="/projects/aerocast/">
+        <img src="/assets/img/proj_aerocast.jpg" alt="AeroCast probabilistic 3D trajectory forecasting" />
+      </a>
+      <div class="pcard-body">
+        <h5 class="pcard-title"><a href="/projects/aerocast/">AeroCast — Probabilistic 3D trajectory forecasting</a></h5>
+        <p class="pcard-text">A Transformer encoder with a Mixture Density Network head that predicts Gaussian-mixture distributions over the future motion of non-cooperative aerial obstacles — cutting displacement error by ~50% over recurrent baselines at ~0.1 ms inference.</p>
+        <div class="pcard-foot">
+          <div class="pcard-tags">
+            <a class="badge grey waves-effect font-weight-light" href="/assets/pdf/aerocast.pdf" target="_blank">Paper</a>
+            <a class="badge grey waves-effect font-weight-light" href="/assets/img/aerocast_circle_web.mp4" target="_blank">Video</a>
           </div>
+          <a class="pcard-more" href="/projects/aerocast/">Read more &rarr;</a>
         </div>
       </div>
     </div>
 
-    <div class="project-card">
-      <div class="card">
-        <img class="card-img-top" src="/assets/img/proj_nanobench.jpg" alt="NanoBench Crazyflie benchmark" />
-        <div class="card-body">
-          <h5 class="card-title">NanoBench — Nano-quadrotor benchmark dataset</h5>
-          <p class="card-text">An open multi-task benchmark of 172 Crazyflie 2.1 flights with synchronized Vicon ground truth, raw IMU, onboard EKF estimates, PID controller internals, and motor PWM commands at 100 Hz — for system identification, control, and state estimation. <em>ICRA 2027, under review.</em></p>
-          <div class="row ml-1 mr-1 p-0">
-            <a class="badge grey waves-effect font-weight-light mr-1" href="https://arxiv.org/abs/2603.09908" target="_blank">Preprint</a>
-            <a class="badge grey waves-effect font-weight-light mr-1" href="/assets/img/nanobench_demo_web.mp4" target="_blank">Video</a>
+    <div class="pcard">
+      <a class="pcard-media" href="/projects/nanobench/">
+        <img src="/assets/img/proj_nanobench.jpg" alt="NanoBench Crazyflie benchmark" />
+      </a>
+      <div class="pcard-body">
+        <h5 class="pcard-title"><a href="/projects/nanobench/">NanoBench — Nano-quadrotor benchmark dataset</a></h5>
+        <p class="pcard-text">An open multi-task benchmark of 172 Crazyflie 2.1 flights with synchronized Vicon ground truth, raw IMU, onboard EKF estimates, PID controller internals, and motor PWM commands at 100 Hz — for system identification, control, and state estimation.</p>
+        <div class="pcard-foot">
+          <div class="pcard-tags">
+            <a class="badge grey waves-effect font-weight-light" href="/assets/pdf/nanobench.pdf" target="_blank">Paper</a>
+            <a class="badge grey waves-effect font-weight-light" href="/assets/img/nanobench_demo_web.mp4" target="_blank">Video</a>
           </div>
+          <a class="pcard-more" href="/projects/nanobench/">Read more &rarr;</a>
         </div>
       </div>
     </div>
 
-    <div class="project-card">
-      <div class="card">
-        <img class="card-img-top" src="/assets/img/proj_syntrag.jpg" alt="SynTraG synthetic aerial trajectory generation scenario" />
-        <div class="card-body">
-          <h5 class="card-title">SynTraG — Synthetic trajectory generator</h5>
-          <p class="card-text">An open-source parametric generator that produces configurable 3D corpora of non-cooperative aerial motion by mixing kinematic primitives with heteroscedastic noise. Released with a sample of 47,894 trajectories for training and benchmarking UAV forecasting models. <em>Springer, 2026.</em></p>
-          <div class="row ml-1 mr-1 p-0">
-            <a class="badge grey waves-effect font-weight-light mr-1" href="https://github.com/syediu/SynTraG" target="_blank">Code</a>
-            <a class="badge grey waves-effect font-weight-light mr-1" href="/assets/pdf/syntrag.pdf" target="_blank">PDF</a>
+    <div class="pcard">
+      <a class="pcard-media" href="/projects/syntrag/">
+        <img src="/assets/img/proj_syntrag.jpg" alt="SynTraG synthetic aerial trajectory generation scenario" />
+      </a>
+      <div class="pcard-body">
+        <h5 class="pcard-title"><a href="/projects/syntrag/">SynTraG — Synthetic trajectory generator</a></h5>
+        <p class="pcard-text">An open-source parametric generator that produces configurable 3D corpora of non-cooperative aerial motion by mixing kinematic primitives with heteroscedastic noise. Released with a sample of 47,894 trajectories for training and benchmarking UAV forecasting models.</p>
+        <div class="pcard-foot">
+          <div class="pcard-tags">
+            <a class="badge grey waves-effect font-weight-light" href="https://github.com/syediu/SynTraG" target="_blank">Code</a>
+            <a class="badge grey waves-effect font-weight-light" href="/assets/pdf/syntrag.pdf" target="_blank">PDF</a>
           </div>
+          <a class="pcard-more" href="/projects/syntrag/">Read more &rarr;</a>
         </div>
       </div>
     </div>
 
-    <div class="project-card">
-      <div class="card">
-        <div class="card-body">
-          <h5 class="card-title">Heterogeneous aerial–ground coordination</h5>
-          <p class="card-text">A multi-robot coordination system in which two Crazyflie quadrotors take off from two moving Leo Rovers, swap positions in flight, and land on the opposite rovers using VICON-based cooperative localization — part of ongoing postdoctoral work on task allocation and motion planning for heterogeneous teams.</p>
-          <div class="row ml-1 mr-1 p-0">
+    <div class="pcard">
+      <a class="pcard-media" href="/projects/aerial-ground-coordination/">
+        <img src="/assets/img/proj_coordination.jpg" alt="Heterogeneous aerial–ground multi-robot coordination" />
+      </a>
+      <div class="pcard-body">
+        <h5 class="pcard-title"><a href="/projects/aerial-ground-coordination/">Heterogeneous aerial–ground coordination</a></h5>
+        <p class="pcard-text">A multi-robot coordination system in which two Crazyflie quadrotors take off from two moving Leo Rovers, swap positions in flight, and land on the opposite rovers using VICON-based cooperative localization — part of ongoing postdoctoral work on task allocation and motion planning for heterogeneous teams.</p>
+        <div class="pcard-foot">
+          <div class="pcard-tags">
+            <span class="badge grey lighten-1 font-weight-light">Ongoing</span>
           </div>
+          <a class="pcard-more" href="/projects/aerial-ground-coordination/">Read more &rarr;</a>
         </div>
       </div>
     </div>
 
-    <div class="project-card">
-      <div class="card">
-        <img class="card-img-top" src="/assets/img/proj_cmas.jpg" alt="Coaxial Modular Aerial System hardware prototype" />
-        <div class="card-body">
-          <h5 class="card-title">Coaxial Modular Aerial System (CMAS)</h5>
-          <p class="card-text">A modular aerial system of homogeneous, center-of-mass-driven modules that connect magnetically and reconfigure for payload transport, inspection, and manipulation, coordinated by a decentralized, asynchronous 3D path planner. <em>ICRA 2023.</em></p>
-          <div class="row ml-1 mr-1 p-0">
-            <a class="badge grey waves-effect font-weight-light mr-1" href="/assets/pdf/ICRA22_MAS_1.pdf" target="_blank">PDF</a>
-            <a class="badge grey waves-effect font-weight-light mr-1" href="https://youtu.be/A5hvbpj6RA0" target="_blank">Video</a>
+    <div class="pcard">
+      <a class="pcard-media" href="/projects/cmas/">
+        <img src="/assets/img/proj_cmas.jpg" alt="Coaxial Modular Aerial System hardware prototype" />
+      </a>
+      <div class="pcard-body">
+        <h5 class="pcard-title"><a href="/projects/cmas/">Coaxial Modular Aerial System (CMAS)</a></h5>
+        <p class="pcard-text">A modular aerial system of homogeneous, center-of-mass-driven modules that connect magnetically and reconfigure for payload transport, inspection, and manipulation, coordinated by a decentralized, asynchronous 3D path planner.</p>
+        <div class="pcard-foot">
+          <div class="pcard-tags">
+            <a class="badge grey waves-effect font-weight-light" href="/assets/pdf/ICRA22_MAS_1.pdf" target="_blank">PDF</a>
+            <a class="badge grey waves-effect font-weight-light" href="https://youtu.be/A5hvbpj6RA0" target="_blank">Video</a>
           </div>
+          <a class="pcard-more" href="/projects/cmas/">Read more &rarr;</a>
         </div>
       </div>
     </div>
 
-    <div class="project-card">
-      <div class="card">
-        <img class="card-img-top" src="/assets/img/proj_snake.jpg" alt="Autonomous search-and-rescue snake robot motion-planning pipeline" />
-        <div class="card-body">
-          <h5 class="card-title">Autonomous search-and-rescue snake robot</h5>
-          <p class="card-text">An autonomous snake robot for urban search and rescue that navigates unknown environments while building a 3D map (CoppeliaSim / ROS), paired with a model-free Double Deep Q-Learning motion-planning policy reaching goals with up to 100% success across varied simulated terrains.</p>
-          <div class="row ml-1 mr-1 p-0">
-            <a class="badge grey waves-effect font-weight-light mr-1" href="/assets/pdf/carl_snake_ppr.pdf" target="_blank">USAR Paper</a>
-            <a class="badge grey waves-effect font-weight-light mr-1" href="/assets/pdf/ppr1.pdf" target="_blank">DDQN Paper</a>
-            <a class="badge grey waves-effect font-weight-light mr-1" href="https://www.youtube.com/watch?v=4XGeYE2hEUY" target="_blank">Video</a>
+    <div class="pcard">
+      <a class="pcard-media" href="/projects/snake-robot/">
+        <img src="/assets/img/proj_snake.jpg" alt="Autonomous search-and-rescue snake robot motion-planning pipeline" />
+      </a>
+      <div class="pcard-body">
+        <h5 class="pcard-title"><a href="/projects/snake-robot/">Autonomous search-and-rescue snake robot</a></h5>
+        <p class="pcard-text">An autonomous snake robot for urban search and rescue that navigates unknown environments while building a 3D map (CoppeliaSim / ROS), paired with a model-free Double Deep Q-Learning motion-planning policy reaching goals with up to 100% success across varied simulated terrains.</p>
+        <div class="pcard-foot">
+          <div class="pcard-tags">
+            <a class="badge grey waves-effect font-weight-light" href="/assets/pdf/carl_snake_ppr.pdf" target="_blank">USAR</a>
+            <a class="badge grey waves-effect font-weight-light" href="/assets/pdf/ppr1.pdf" target="_blank">DDQN</a>
+            <a class="badge grey waves-effect font-weight-light" href="https://www.youtube.com/watch?v=4XGeYE2hEUY" target="_blank">Video</a>
           </div>
+          <a class="pcard-more" href="/projects/snake-robot/">Read more &rarr;</a>
         </div>
       </div>
     </div>
 
-    <div class="project-card">
-      <div class="card">
-        <img class="card-img-top" src="/assets/img/proj_canal.jpg" alt="Vision-based MAV navigation and 3D mapping of a canal environment" />
-        <div class="card-body">
-          <h5 class="card-title">Vision-based MAV navigation in canal environments</h5>
-          <p class="card-text">A micro-aerial-vehicle framework that autonomously navigates cluttered, GPS-denied canal environments and builds a complete 3D map for infrastructure inspection, combining Octomap mapping, Informed-RRT* planning with replanning, and AirSim / Unreal Engine simulation on ROS. <em>M.S. thesis / ICRAI 2023.</em></p>
-          <div class="row ml-1 mr-1 p-0">
-            <a class="badge grey waves-effect font-weight-light mr-1" href="/assets/pdf/MS_ICRAI23.pdf" target="_blank">PDF</a>
-            <a class="badge grey waves-effect font-weight-light mr-1" href="https://www.youtube.com/watch?v=Jb0h1OKiM3s" target="_blank">Video</a>
+    <div class="pcard">
+      <a class="pcard-media" href="/projects/canal-mav/">
+        <img src="/assets/img/proj_canal.jpg" alt="Vision-based MAV navigation and 3D mapping of a canal environment" />
+      </a>
+      <div class="pcard-body">
+        <h5 class="pcard-title"><a href="/projects/canal-mav/">Vision-based MAV navigation in canal environments</a></h5>
+        <p class="pcard-text">A micro-aerial-vehicle framework that autonomously navigates cluttered, GPS-denied canal environments and builds a complete 3D map for infrastructure inspection, combining Octomap mapping, Informed-RRT* planning with replanning, and AirSim / Unreal Engine simulation on ROS.</p>
+        <div class="pcard-foot">
+          <div class="pcard-tags">
+            <a class="badge grey waves-effect font-weight-light" href="/assets/pdf/MS_ICRAI23.pdf" target="_blank">PDF</a>
+            <a class="badge grey waves-effect font-weight-light" href="https://www.youtube.com/watch?v=Jb0h1OKiM3s" target="_blank">Video</a>
           </div>
+          <a class="pcard-more" href="/projects/canal-mav/">Read more &rarr;</a>
         </div>
       </div>
     </div>
@@ -194,9 +303,6 @@
   <script src="/assets/js/popper.min.js" type="text/javascript"></script>
   <script src="/assets/js/bootstrap.min.js" type="text/javascript"></script>
   <script src="/assets/js/mdb.min.js" type="text/javascript"></script>
-  <script async="" src="https://cdnjs.cloudflare.com/ajax/libs/masonry/4.2.2/masonry.pkgd.min.js" integrity="sha384-GNFwBvfVxBkLMJpYMOABq3c+d3KnQxudP/mGPkzpZSTYykLBNsZEnG2D9G/X/+7D" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/imagesloaded@4/imagesloaded.pkgd.min.js"></script>
-  <script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_CHTML"></script>
   <script src="/assets/js/common.js"></script>
 
   <!-- Scrolling Progress Bar -->
@@ -253,17 +359,6 @@
   <link href="https://fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet">
   <script src="/assets/js/highlight.pack.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
-
-  <!-- Project Cards Layout -->
-  <script type="text/javascript">
-    var $grid = $('#projects');
-
-    // Trigger after images load.
-    $grid.imagesLoaded().progress(function() {
-      $grid.masonry({ percentPosition: true });
-      $grid.masonry('layout');
-    });
-  </script>
 
   <!-- Enable Tooltips -->
   <script type="text/javascript">

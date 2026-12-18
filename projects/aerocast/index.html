@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <title>Syed Izzat Ullah | AeroCast</title>
+  <meta name="description" content="AeroCast: a Transformer-MDN model that predicts calibrated, multi-modal 3D trajectories of non-cooperative aerial obstacles (birds, drones, debris) for collision avoidance — cutting displacement error by ~50% at ~0.1 ms inference.">
+
+  <!-- Fonts and Icons -->
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons" />
+
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="/assets/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/academicons.min.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="canonical" href="/projects/aerocast/">
+
+  <style>
+    /* ---- Project detail page (scoped) ---- */
+    .proj-hero {
+      position: relative;
+      width: 100%;
+      min-height: 72vh;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      background: #11161c;
+    }
+    .proj-hero video {
+      position: absolute;
+      top: 50%; left: 50%;
+      min-width: 100%; min-height: 100%;
+      width: auto; height: auto;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      z-index: 0;
+    }
+    .proj-hero .hero-shade {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(180deg, rgba(10,14,20,0.35) 0%, rgba(10,14,20,0.15) 45%, rgba(10,14,20,0.85) 100%);
+    }
+    .proj-hero .hero-inner {
+      position: relative; z-index: 2;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 1.5rem 3.2rem 1.5rem;
+      color: #fff;
+    }
+    .proj-hero .hero-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: .72rem;
+      font-weight: 600;
+      opacity: .9;
+      margin-bottom: .6rem;
+    }
+    .proj-hero h1 {
+      font-weight: 300;
+      font-size: clamp(2.3rem, 5vw, 3.6rem);
+      margin: 0 0 .5rem 0;
+      line-height: 1.05;
+    }
+    .proj-hero h1 strong { font-weight: 700; }
+    .proj-hero .hero-sub {
+      font-size: clamp(1rem, 2.1vw, 1.3rem);
+      font-weight: 300;
+      max-width: 760px;
+      opacity: .96;
+      margin-bottom: 1rem;
+    }
+    .proj-hero .hero-meta a.badge {
+      font-size: .78rem;
+      padding: .5em .8em;
+      margin-right: .4rem;
+    }
+    .badge.badge-hero {
+      background: rgba(255,255,255,.14) !important;
+      color: #fff !important;
+      border: 1px solid rgba(255,255,255,.35);
+    }
+    .badge.badge-hero:hover { background: rgba(255,255,255,.28) !important; }
+
+    .proj-article {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 1.4rem;
+    }
+    .proj-back { display:inline-block; margin: 1.6rem 0 .2rem 0; font-size:.86rem; }
+    .proj-section { margin: 2.6rem 0; }
+    .proj-section > h2 {
+      font-weight: 500;
+      font-size: 1.7rem;
+      margin-bottom: .2rem;
+    }
+    .proj-section > h2 .sec-accent {
+      display:block; width: 48px; height: 3px;
+      background: #c0392b; margin-top: .55rem; margin-bottom: 1.1rem;
+      border-radius: 2px;
+    }
+    .proj-section p { font-size: 1.04rem; line-height: 1.75; color: #2a2f36; }
+    .proj-lead { font-size: 1.18rem !important; line-height: 1.7 !important; color:#1c1f24 !important; font-weight: 300; }
+
+    .proj-figure { margin: 1.8rem auto; text-align: center; }
+    .proj-figure img {
+      max-width: 100%; height: auto;
+      border: 1px solid #e7e9ec; border-radius: 8px;
+      background: #fff; padding: 6px;
+      box-shadow: 0 2px 10px rgba(20,25,33,.06);
+    }
+    .proj-figure figcaption {
+      font-size: .85rem; color: #6b7280; margin-top: .6rem;
+      max-width: 680px; margin-left:auto; margin-right:auto; line-height:1.5;
+    }
+
+    .stat-row { display:flex; flex-wrap:wrap; gap: 1rem; margin: 1.6rem 0 .4rem; }
+    .stat-card {
+      flex: 1 1 165px;
+      background: #f7f8fa; border: 1px solid #ebedf0; border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+    .stat-card .stat-num { font-size: 1.55rem; font-weight: 700; color:#c0392b; line-height:1.1; }
+    .stat-card .stat-lab { font-size: .82rem; color:#5b6370; margin-top:.3rem; line-height:1.35; }
+
+    .res-table { width:100%; border-collapse: collapse; font-size:.92rem; margin: 1.2rem 0; }
+    .res-table th, .res-table td { padding: .55rem .6rem; text-align: right; border-bottom: 1px solid #eceef1; }
+    .res-table th:first-child, .res-table td:first-child { text-align: left; }
+    .res-table thead th { border-bottom: 2px solid #d7dbe0; font-weight:600; color:#333; }
+    .res-table tr.highlight td { background: #fbeceb; font-weight: 600; color:#8f271c; }
+    .res-table caption { caption-side: bottom; font-size:.8rem; color:#6b7280; padding-top:.6rem; text-align:left; }
+
+    .cta-wrap { text-align:center; margin: 2.8rem 0 1rem; }
+    .btn-paper {
+      display:inline-block; background:#c0392b; color:#fff !important;
+      padding: .85rem 1.8rem; border-radius: 40px; font-weight:500; font-size:1.02rem;
+      text-decoration:none; box-shadow: 0 4px 14px rgba(192,57,43,.28);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .btn-paper:hover { transform: translateY(-2px); box-shadow: 0 7px 20px rgba(192,57,43,.34); text-decoration:none; }
+    .cta-note { font-size:.82rem; color:#8a909a; margin-top:.8rem; }
+
+    .mjx-chtml { font-size: 1.02em !important; }
+    @media (max-width: 575px){ .proj-hero { min-height: 64vh; } }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <nav id="navbar" class="navbar fixed-top navbar-expand-md grey lighten-5 z-depth-1 navbar-light">
+    <div class="container-fluid p-0">
+        <a class="navbar-brand title font-weight-lighter" href="/"><span class="font-weight-bold">Syed</span> Izzat Ullah</a>
+      <button class="navbar-toggler ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          <li class="nav-item "><a class="nav-link" href="/">About</a></li>
+          <li class="nav-item "><a class="nav-link" href="/cv/">Curriculum Vitae</a></li>
+          <li class="nav-item navbar-active font-weight-bold"><a class="nav-link" href="/projects/">Projects</a></li>
+          <li class="nav-item "><a class="nav-link" href="/publications/">Publications</a></li>
+          <li class="nav-item "><a class="nav-link" href="/teaching/">Teaching</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="proj-hero">
+    <video autoplay muted loop playsinline poster="/assets/img/proj_aerocast.jpg">
+      <source src="/assets/img/aerocast_circle_web.mp4" type="video/mp4">
+    </video>
+    <div class="hero-shade"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Aerial Robotics &middot; Trajectory Prediction</div>
+      <h1><strong>AeroCast</strong></h1>
+      <div class="hero-sub">Probabilistic 3D trajectory prediction for non-cooperative aerial obstacles, using a Transformer&ndash;Mixture Density Network.</div>
+      <div class="hero-meta">
+        <a class="badge badge-hero waves-effect" href="/assets/pdf/aerocast.pdf" target="_blank">Paper (PDF)</a>
+        <a class="badge badge-hero waves-effect" href="/assets/img/aerocast_circle_web.mp4" target="_blank">Video</a>
+        <span class="badge badge-hero">IEEE TAES &middot; under review</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="proj-article">
+      <a class="proj-back" href="/projects/">&larr; All projects</a>
+
+      <p class="proj-lead">
+        When a drone shares the sky with things it cannot talk to &mdash; a bird, a hobby drone, wind-blown debris &mdash;
+        it has to <em>guess where they are going</em> to stay out of their way. AeroCast makes that guess, and&mdash;crucially&mdash;says
+        how sure it is, several seconds ahead and fast enough to run on the drone itself.
+      </p>
+
+      <!-- Problem -->
+      <section class="proj-section">
+        <h2>The problem<span class="sec-accent"></span></h2>
+        <p>
+          Autonomous aircraft increasingly fly alongside <strong>non-cooperative</strong> obstacles: objects that broadcast no
+          intent and follow no lane. To avoid a collision, the vehicle must anticipate where a nearby obstacle will be a few
+          seconds from now &mdash; early enough to plan an evasive maneuver. At realistic flight speeds, the time between first
+          detecting an obstacle and a possible collision can be shorter than the drone&rsquo;s own stopping distance, so simply
+          reacting to where an obstacle <em>is</em> leaves no safety margin. You have to predict where it is <em>going</em>.
+        </p>
+        <p>
+          Aerial motion makes this hard. Obstacles move freely in three dimensions, with none of the road geometry or pedestrian
+          social rules that constrain ground-domain forecasting. Their behavior is also <strong>multi-modal</strong>: an approaching
+          object might keep going straight, bank sharply, or climb &mdash; each outcome with its own probability. Classical
+          estimators (Kalman and Interacting-Multiple-Model filters) assume a small set of preset motion models and lag behind
+          erratic movers. Recurrent networks (LSTM/GRU) learn motion from data but emit a single &ldquo;best-guess&rdquo; path with no
+          measure of confidence &mdash; a planner cannot tell a near-certain prediction from a risky behavioral branch point.
+        </p>
+        <figure class="proj-figure">
+          <img src="/assets/img/aero_concept.jpg" alt="An ego-UAV predicting several possible future paths of a non-cooperative drone, each with a probability weight.">
+          <figcaption>An ego-UAV observes a non-cooperative obstacle and predicts the most plausible future paths, each with a probability weight &mdash; not a single line, but a <em>distribution</em> of where the obstacle could go.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Approach -->
+      <section class="proj-section">
+        <h2>Our approach<span class="sec-accent"></span></h2>
+        <p>
+          AeroCast pairs a <strong>Transformer encoder</strong> with a <strong>Mixture Density Network (MDN)</strong> head. Rather than
+          output one path, it predicts &mdash; for every future timestep &mdash; a full probability distribution over the obstacle&rsquo;s
+          3D position. It reads <strong>2&nbsp;seconds of history</strong> (20 steps at 10&nbsp;Hz) of 6-DoF state and forecasts the next
+          <strong>5&nbsp;seconds</strong> (50 steps) in a single forward pass.
+        </p>
+        <figure class="proj-figure">
+          <img src="/assets/img/aero_arch.png" alt="AeroCast architecture: trajectory history, linear embedding, sinusoidal positional encoding, four Pre-LN Transformer encoder layers, last-token pooling, and three MDN heads producing a Gaussian mixture.">
+          <figcaption>The AeroCast pipeline. A 6-DoF trajectory history is embedded, given sinusoidal positional encoding, and processed by four Pre-LN Transformer encoder layers. The last-token context vector feeds three parallel MDN heads that output per-waypoint Gaussian-mixture parameters (&mu;, &sigma;, &pi;) with <em>K</em>&nbsp;=&nbsp;5 components.</figcaption>
+        </figure>
+        <p>
+          A few design choices do the heavy lifting:
+        </p>
+        <p>
+          <strong>Translation-invariant input.</strong> Instead of raw coordinates, AeroCast encodes <em>consecutive displacements</em>
+          \( \boldsymbol{\delta}_t = \mathbf{x}_{t+1}-\mathbf{x}_t \), normalized by a scale \( \lambda = 2.5\,\text{m} \). The same motion
+          pattern then looks the same anywhere in the arena, inputs stay bounded, and step-to-step displacements of a smooth path
+          are well matched to a Gaussian-mixture output.
+        </p>
+        <p>
+          <strong>Global attention over the history.</strong> Four Pre-LN Transformer layers (width 512, 8 heads) let every observed
+          timestep attend directly to every other, so an early cue of an impending maneuver reaches the output in a constant number
+          of steps &mdash; it does not have to survive a long recurrent chain.
+        </p>
+        <p>
+          <strong>A distribution, not a point.</strong> Three linear heads produce the mixture at each of the 50 future steps:
+        </p>
+        \[
+          p(\mathbf{y}_t \mid \mathcal{X}) \;=\; \sum_{k=1}^{K} \pi_k^{(t)}\,\mathcal{N}\!\left(\mathbf{y}_t \mid \boldsymbol{\mu}_k^{(t)}, \boldsymbol{\Sigma}_k^{(t)}\right)
+        \]
+        <p>
+          where the mixture weights \( \pi_k \) encode how likely each behavioral mode is, and the covariances \( \boldsymbol{\Sigma}_k \)
+          quantify positional uncertainty. Concentrated weight means high confidence; spread-out weight flags a decision point where
+          a planner should be conservative.
+        </p>
+        <p>
+          <strong>A calibration-oriented objective.</strong> Training maximizes the likelihood of the observed future, but pure
+          negative-log-likelihood on a mixture tends to collapse its variance. AeroCast adds a mode-anchoring term and a physically
+          grounded variance floor \( \sigma_{\min}=0.05\,\text{m} \) (matched to the motion-capture noise level):
+        </p>
+        \[
+          \mathcal{L}(\boldsymbol{\theta}) \;=\; \mathcal{L}_{\text{NLL}} \;+\; \lambda_{\text{MSE}}\,\mathcal{L}_{\text{MSE}}, \qquad \lambda_{\text{MSE}} = 0.15
+        \]
+        <p>
+          The model was trained on <strong>90,116 sliding-window sequences</strong> drawn from <strong>113 Crazyflie&nbsp;2.1 flights</strong>
+          in a Vicon motion-capture arena, spanning nine kinematically diverse motion categories (circles, figure-8s, helices,
+          trefoils, staircases, abrupt &ldquo;star&rdquo; reversals, and more). About 57% of the data is real flight and 43% is synthetic
+          augmentation from the <a href="/projects/">SynTraG</a> generator.
+        </p>
+      </section>
+
+      <!-- Results -->
+      <section class="proj-section">
+        <h2>Results<span class="sec-accent"></span></h2>
+        <p>
+          Across all nine motion types, over a full 5-second horizon, AeroCast roughly <strong>halves the prediction error</strong> of the
+          strongest recurrent baseline &mdash; while also producing the best-calibrated uncertainty of any method tested, and running fast
+          enough for onboard use.
+        </p>
+        <div class="stat-row">
+          <div class="stat-card"><div class="stat-num">~50%</div><div class="stat-lab">lower displacement error vs. the strongest baseline (BiGRU-MDN)</div></div>
+          <div class="stat-card"><div class="stat-num">0.055 m</div><div class="stat-lab">average displacement error over a 5&nbsp;s horizon</div></div>
+          <div class="stat-card"><div class="stat-num">~0.1 ms</div><div class="stat-lab">inference per sample &mdash; compatible with 100&nbsp;Hz onboard deployment</div></div>
+          <div class="stat-card"><div class="stat-num">9 / 9</div><div class="stat-lab">motion categories on which AeroCast has the lowest error</div></div>
+        </div>
+
+        <figure class="proj-figure">
+          <img src="/assets/img/aero_horizon.jpg" alt="Displacement error versus prediction horizon: AeroCast stays well below all four recurrent baselines, and the gap widens past two seconds.">
+          <figcaption>Position error as the prediction looks further ahead. All methods start close, but beyond ~2&nbsp;s the recurrent baselines drift away from the ground truth while AeroCast stays low &mdash; global attention carries early maneuver signatures across the whole window.</figcaption>
+        </figure>
+
+        <table class="res-table">
+          <caption>Held-out validation (5&nbsp;s / 50-step horizon). Lower is better for every metric. ADE/FDE in metres.</caption>
+          <thead>
+            <tr><th>Method</th><th>ADE</th><th>FDE</th><th>NLL</th><th>CRPS</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>GRU-MDN</td><td>0.127</td><td>0.211</td><td>&minus;10.31</td><td>0.169</td></tr>
+            <tr><td>LSTM-MDN</td><td>0.149</td><td>0.238</td><td>&minus;9.37</td><td>0.197</td></tr>
+            <tr><td>BiGRU-MDN</td><td>0.111</td><td>0.190</td><td>&minus;10.06</td><td>0.145</td></tr>
+            <tr><td>MLP-MDN</td><td>0.125</td><td>0.219</td><td>&minus;11.40</td><td>0.157</td></tr>
+            <tr class="highlight"><td>AeroCast (ours)</td><td>0.055</td><td>0.099</td><td>&minus;13.28</td><td>0.049</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Beyond raw accuracy, AeroCast records the lowest NLL and CRPS of all methods &mdash; meaning its predicted distributions are
+          not just centered well, but spread <em>honestly</em>. The figure below shows the predicted mean and its 1&sigma;/2&sigma;
+          confidence envelopes on three representative motion types: tight and confident on smooth periodic paths, appropriately
+          wider at the sharp reversals of an aperiodic &ldquo;star.&rdquo;
+        </p>
+        <figure class="proj-figure">
+          <img src="/assets/img/aero_uncertainty.jpg" alt="Predicted trajectories with 1-sigma and 2-sigma confidence envelopes on circle, helix, and star motions, shown in top-down and side views.">
+          <figcaption>Predicted mean with 1&sigma; and 2&sigma; confidence, on a periodic (circle), a 3D-coupled (helix), and an aperiodic (star) trajectory. The uncertainty grows exactly where the motion is genuinely harder to predict.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Conclusion -->
+      <section class="proj-section">
+        <h2>In short<span class="sec-accent"></span></h2>
+        <p>
+          AeroCast shows that a Transformer encoder with a mixture-density head can give a drone <strong>both</strong> an accurate forecast
+          of a non-cooperative obstacle <strong>and</strong> an honest, calibrated sense of its own uncertainty &mdash; in real time. A
+          translation-invariant displacement encoding and a calibration-oriented training objective turned out to be the keys to making
+          the multi-modal output both precise and trustworthy. That combination is what a risk-aware collision-avoidance planner needs
+          to act early and safely in shared airspace.
+        </p>
+      </section>
+
+      <div class="cta-wrap">
+        <a class="btn-paper" href="/assets/pdf/aerocast.pdf" target="_blank">Read the full paper &rarr;</a>
+        <div class="cta-note">AeroCast: Probabilistic 3D Trajectory Prediction for Non-Cooperative Aerial Obstacles via Transformer-MDN Architecture.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; Copyright 2026 Syed Izzat Ullah.
+  </footer>
+
+  <!-- Core JavaScript Files -->
+  <script src="/assets/js/jquery.min.js" type="text/javascript"></script>
+  <script src="/assets/js/popper.min.js" type="text/javascript"></script>
+  <script src="/assets/js/bootstrap.min.js" type="text/javascript"></script>
+  <script src="/assets/js/mdb.min.js" type="text/javascript"></script>
+  <script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_CHTML"></script>
+  <script src="/assets/js/common.js"></script>
+</body>
+</html>
