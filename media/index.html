@@ -20,8 +20,7 @@
     /* ---- Media gallery (scoped) ---- */
     .media-wrap h3 { color: #7cb342; margin-top: 2.4rem; }
     .media-lead { font-weight: 300; color: #212529; margin-bottom: 1.1rem; }
-    .media-grid { column-count: 3; column-gap: 1rem; }
-    @media (max-width: 992px) { .media-grid { column-count: 2; } }
+    .media-grid { column-count: 2; column-gap: 1.1rem; }
     @media (max-width: 600px) { .media-grid { column-count: 1; } }
     .media-tile {
       break-inside: avoid;
@@ -130,6 +129,13 @@
         </figure>
 
         <figure class="media-tile">
+          <video controls preload="metadata" playsinline poster="/assets/img/media/drones_collision_poster.jpg">
+            <source src="/assets/img/drones_collision_web.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Multi-drone collision avoidance</b> &mdash; four quadrotors share one arena and autonomously fly their own paths while avoiding each other.</figcaption>
+        </figure>
+
+        <figure class="media-tile">
           <div class="media-embed"><iframe loading="lazy" src="https://www.youtube.com/embed/H6U0xaZAJQM?rel=0" title="POF+MADER demo" allow="encrypted-media" allowfullscreen></iframe></div>
           <figcaption><b>POF+MADER</b> &mdash; proactive, uncertainty-aware collision avoidance on Crazyflie UAVs.</figcaption>
         </figure>
@@ -185,11 +191,17 @@
       -->
 
       <div class="media-grid">
-        <!-- Conference / personal photos go here. -->
-      </div>
 
-      <div class="media-empty">
-        Photos coming soon &mdash; captioned pictures from conferences and the field will appear here.
+        <figure class="media-tile">
+          <a href="/assets/img/media/icra2025_baca.jpg" target="_blank"><img loading="lazy" src="/assets/img/media/icra2025_baca.jpg" alt="With Dr. Jose Baca at IEEE ICRA 2025 in Atlanta, Georgia."></a>
+          <figcaption><b>IEEE ICRA 2025, Atlanta, GA.</b> With my advisor, Dr. Jose Baca, at the IEEE International Conference on Robotics and Automation.</figcaption>
+        </figure>
+
+        <figure class="media-tile">
+          <a href="/assets/img/media/with_tatiana.jpg" target="_blank"><img loading="lazy" src="/assets/img/media/with_tatiana.jpg" alt="With Dr. Tatiana Erukhimova at Texas A&amp;M University, College Station."></a>
+          <figcaption><b>Texas A&amp;M University, College Station, Sep 2025.</b> With Dr. Tatiana Erukhimova.</figcaption>
+        </figure>
+
       </div>
     </section>
 

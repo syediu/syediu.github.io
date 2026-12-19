@@ -1,0 +1,5 @@
+
+# Raw media sources — kept locally, not served on the site
+assets/img/*.heic
+assets/img/*.heif
+assets/img/drones_collision_avoidance.mp4
